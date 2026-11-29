@@ -21,7 +21,7 @@ Monitor can be left empty for a fallback.
 | `path` | Path to an image file or a directory containing image files. Relative paths are resolved relative to the working directory from which hyprpaper was started | path |
 | `fit_mode` | Determines how to display the image. Optional and defaults to `cover` | `contain`\|`cover`\|`tile`\|`fill` |
 | `timeout` | Timeout between each wallpaper change (in seconds, if `path` is a directory). Optional and defaults to 30 seconds | int |
-| `order`    | Determines the order to display images when a directory is passed to the `path` option. Optional, currently only supported value is `random` | `random` |
+| `order` | Order to display images when `path` is a directory. Optional and defaults to `default` | `default`\|`random`\|`random-shuffle`\|`ascending`\|`descending`\|`newest`\|`oldest` |
 | `recursive` | Whether to scan subdirectories recursively when `path` is a directory. Optional and defaults to `false` | bool |
 
 {{% details title="Examples" closed="true" %}}
@@ -29,8 +29,10 @@ Monitor can be left empty for a fallback.
 ```ini
 wallpaper {
     monitor = DP-3
-    path = ~/myFile.jxl
+    path = ~/wallpapers/
     fit_mode = cover
+    timeout = 300
+    order = ascending
 }
 
 wallpaper {
