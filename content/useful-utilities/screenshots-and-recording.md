@@ -7,6 +7,18 @@ This page lists commonly used tools for taking screenshots and recording the scr
 
 ## Screenshot utilities
 
+### Hyprscreenshot
+
+[Hyprscreenshot](../../hypr-ecosystem/user-apps-and-utilities/hyprscreenshot) is our first-party screenshot tool.
+
+It supports annotations, copy / save, decorating, and more.
+
+Example usage:
+
+```lua
+hl.bind("Print", hl.dsp.exec_cmd('hyprscreenshot --notify'))
+```
+
 ### Grim and swappy
 
 [Grim](https://gitlab.freedesktop.org/emersion/grim) is a simple Wayland screenshot tool.
