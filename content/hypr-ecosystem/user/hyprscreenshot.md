@@ -25,3 +25,4 @@ Further behavior is done via the CLI:
 | `--all` / `-a` | Same as above, with all monitors |
 | `--action` | Choose the action for a preselected region. Can be `copy`, `save`, or `copy,save` |
 | `--stdout` | Write the image to stdout instead of a file or clipboard |
+| `--ocr <lang>` | Set OCR language and enable the OCR popup. Powered via Tesseract, needs to be installed alongside the language you want to use. |
