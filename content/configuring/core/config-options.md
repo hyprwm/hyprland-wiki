@@ -369,7 +369,6 @@ Category: `input`
 | --- | --- | --- | --- | --- |
 | accel_profile | Sets the cursor acceleration profile. See the note [below](#accel-profile). Leave empty to use `libinput`'s default mode for your input device. [libinput#pointer-acceleration](https://wayland.freedesktop.org/libinput/doc/latest/pointer-acceleration.html#pointer-acceleration). Options: `"adaptive"`/`"flat"`/`"custom"`| string | [[Empty]] | |
 | emulate_discrete_scroll | Emulates discrete scrolling from high resolution scrolling events. `0` disables it, `1` enables handling of non-standard events only, and `2` force enables all scroll wheel events to be handled | int | `1` | [0 - 2] |
-| float_switch_override_focus | If `1`/`2` focus will change to the window under the cursor when changing from tiled-to-floating and vice versa. If `2`, focus will also follow mouse on float-to-float switches. `0` means disabled | int | `1` | [0 - 2] |
 | focus_on_close | Controls the window focus behavior when a window is closed. When set to `0`, focus will shift to the next window candidate. When set to `1`, focus will shift to the window under the cursor. When set to `2`, focus will shift to the most recently used/active window | int | `0` | [0 - 2] |
 | follow_mouse | Specify if and how cursor movement should affect window focus. See the note [below](#follow-mouse) | int | `1` | [0 - 3] |
 | follow_mouse_shrink | Shrinks the inactive window hitboxes used for focus detection by the specified number of pixels. This creates a dead zone in gaps between windows where moving the cursor will not change focus. Works only with `follow_mouse` set to `1` | int | `0` | [0 - 300] |
@@ -382,7 +381,6 @@ Category: `input`
 | kb_rules | Appropriate XKB keymap parameter | string | [[Empty]] | |
 | kb_variant | Appropriate XKB keymap parameter | string | [[Empty]] | |
 | left_handed | Switches RMB and LMB | bool | `false` | |
-| mouse_refocus | If enabled, mouse focus will switch to the hovered window when the pointer crosses a window boundary. Works only with `follow_mouse` set to `1` | bool | `true` | |
 | natural_scroll | Inverts scrolling direction. When enabled, scrolling moves content directly, rather than manipulating a scrollbar | bool | `false` | |
 | numlock_by_default | Enable numlock by default | bool | `false` | |
 | off_window_axis_events | Handles axis events around (gaps/border for tiled, dragarea/border for floated) a focused window. `0` ignores axis events `1` sends out-of-bound coordinates `2` fakes pointer coordinates to the closest point inside the window `3` warps the cursor to the closest point inside the window | int | `1` | [0 - 3] |
