@@ -1,5 +1,5 @@
 ---
-weight: 150
+weight: 170
 title: hyprcursor
 ---
 
