@@ -1,5 +1,5 @@
 ---
-weight: 110
+weight: 130
 title: hyprqt6engine
 ---
 

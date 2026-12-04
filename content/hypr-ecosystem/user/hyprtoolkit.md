@@ -1,5 +1,5 @@
 ---
-weight: 140
+weight: 160
 title: hyprtoolkit (user docs)
 ---
 
