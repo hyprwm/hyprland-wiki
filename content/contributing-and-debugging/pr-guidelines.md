@@ -42,6 +42,9 @@ This allows us (and you) to more easily identify exactly where and when things b
 > This applies even if you push your commits in batches!
 > Yes, CI will only run on the last commit in a batch, but for future bisection it is important that all intermediate commits can build too.
 
+Also, if you change your approach during the writing or review process, please squash and rebase or otherwise rearrange history so that your PR's commit sequence is sensible.
+In particular, avoid touching lines of code and then reverting them, since this just pollutes blame.
+
 ## Code Style
 
 Please read this if you are submitting a PR, in order to minimize the amount of style nits received, and save the time for the maintainers.
