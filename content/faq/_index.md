@@ -264,26 +264,6 @@ In instances where you have a Steam library on another drive that you have to ad
 Steam has its own file picker, however, it's not functional.
 Install `xdg-desktop-portal-gtk` to show the desktop's file picker.
 
-<!--
-TODO: Still a thing? This was added 2024-05
-### Workspaces or clients are disappearing or monitor related dispatchers cause crashes
-
-It seems there is a kernel bug making the system think there is an extra phantom monitor,
-which causes all sorts of issues, crashes and weird behaviors like disappearing workspaces or clients when adding or removing an external monitor.
-
-First check the list of monitors detected by Hyprland by running:
-
-```sh
-hyprctl monitors
-```
-
-If you see a monitor that should not be there (usually named `Unknown-1`), you can work around the issue by adding in your `hyprland.lua`:
-
-```lua
-hl.monitor({ output = "Unknown-1", disabled = true })
-```
--->
-
 ### I get a .so file missing error on launch
 
 If you are using a -git package, this is a common occurrence when ABI-breaking updates are done.
