@@ -26,13 +26,11 @@ hl.bind("SUPER + mouse:272", hl.dsp.exec_cmd("kitty"))
 
 Some dispatchers rely on mouse movement and need to have `mouse` flag set to `true`
 
-<!-- TODO: unify with dispatchers page -->
-
 | Name | Description |
 | ---- | ----------- |
-| `window.drag()` | moves the active window |
-| `window.resize()` | resizes the active window |
-| `window.resize({ keep_aspect_ratio })` | resizes the active window, overriding the window’s keep_aspect_ratio prop temporarily |
+| `window.drag()` | Moves the active window |
+| `window.resize()` | Resizes the active window |
+| `window.resize({ keep_aspect_ratio })` | Resizes the active window, overriding the window’s keep_aspect_ratio prop temporarily |
 
 `binds.drag_threshold` config option can be used to differentiate between clicks and drags with the same button:
 

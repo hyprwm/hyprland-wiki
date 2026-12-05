@@ -24,13 +24,6 @@ For more info regarding configuration, see [the Waybar Wiki](https://github.com/
 Type `waybar` into your terminal.
 In order to have Waybar launch alongside Hyprland, add `waybar` to your Hyprland config's autostarts.
 
-Waybar also provides a systemd service.
-If you use Hyprland with [uwsm](../../useful-utilities/uwsm), you can enable it using the following command:
-
-```sh
-systemctl --user enable --now waybar.service
-```
-
 #### Waybar FAQ
 
 ##### Active workspace doesn't show up
@@ -45,8 +38,8 @@ In the case of scrolling, it should look like this:
 ```json
 "hyprland/workspaces": {
      "format": "{icon}",
-     "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e+1\"})' ",
-     "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})' ",
+     "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace=\"e+1\" })' ",
+     "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace=\"e-1\" })' ",
 }
 ```
 
@@ -110,10 +103,10 @@ Use them when you want custom menus with fully customizable layout.
 You basically need to write code, but widget systems significantly ease the process.
 Below are three popular choices in alphabetical order.
 
-|   | [AGS/Astal](https://aylur.github.io/astal/) | [EWW](https://elkowar.github.io/eww/) | [Quickshell](https://quickshell.outfoxxed.me/) |
-|--------------------------|--------------------|-------------------|-------------------|
-| UI Toolkit               | GTK 3/4            | GTK 3             | Qt                |
-| Config language          | JS(X)/TS/languages that support [Gobject Introspection](https://en.wikipedia.org/wiki/List_of_language_bindings_for_GTK) | Yuck (EWW's flavor of Lisp) | QML |
+| | [AGS/Astal](https://aylur.github.io/astal/) | [EWW](https://elkowar.github.io/eww/) | [Quickshell](https://quickshell.outfoxxed.me/) |
+| --- | --- | --- | --- |
+| UI Toolkit | GTK 3/4 | GTK 3 | Qt |
+| Config language | JS(X)/TS/languages that support [Gobject Introspection](https://en.wikipedia.org/wiki/List_of_language_bindings_for_GTK) | Yuck (EWW's flavor of Lisp) | QML |
 
 ### AGS/Astal
 

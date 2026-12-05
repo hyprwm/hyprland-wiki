@@ -1,5 +1,5 @@
 ---
-weight: 120
+weight: 140
 title: hyprpwcenter
 ---
 

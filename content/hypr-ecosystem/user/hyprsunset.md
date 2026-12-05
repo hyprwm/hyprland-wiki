@@ -1,5 +1,5 @@
 ---
-weight: 80
+weight: 100
 title: hyprsunset
 ---
 
@@ -58,7 +58,6 @@ profile {
 ## Usage
 
 To autostart hyprsunset, add: `hyprsunset` to your `hyprland.lua`'s autostart section.
-<!-- If Hyprland is started with [uwsm](../../Useful-Utilities/Systemd-start), you can use `systemctl --user enable --now hyprsunset.service`. -->
 
 Hyprsunset can also be controlled by supplying arguments to the command.
 By specifying `hyprsunset --temperature 5000` you will override the current active config's temperature setting.
