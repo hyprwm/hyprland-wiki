@@ -12,8 +12,6 @@ A config file is required; hypridle won't run without one.
 
 To run hypridle at startup, add `hypridle` to your autostart commands in your Hyprland config.
 
-<!-- If Hyprland is started with [uwsm](../../Useful-Utilities/Systemd-start), you can use `systemctl --user enable --now hypridle.service`. -->
-
 ### General
 
 Variables in the `general` category:
