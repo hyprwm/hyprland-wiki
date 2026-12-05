@@ -118,6 +118,52 @@ sudo ln -sf /nix/var/nix/profiles/default/share/wayland-sessions/hyprland.deskto
 
 so that the login manager can find Hyprland.
 
+## Using hyprlock
+
+hyprlock installed through Nix is linked against Nix's own `libpam`, not your distro's.
+That `libpam` reads your distro's `/etc/pam.d` files, but it can't use them:
+
+- Debian, Ubuntu, Mint and derivatives use `@include` directives, which Nix's `libpam` doesn't understand
+  (`PAM (other) illegal module type: @include` in the journal).
+- Any module it does load (e.g. `pam_env.so`) is built against your distro's glibc and `libpam`, not Nix's.
+
+The result is that hyprlock aborts or fails to authenticate on unlock.
+Since the lock is held by the compositor, the session stays locked and you have to switch to a TTY to recover.
+
+To fix it, give hyprlock its own PAM service that only uses modules from Nix's `linux-pam`:
+
+```sh
+PAM_SECURITY="$(dirname "$(ldd "$(readlink -f "$(command -v hyprlock)")" | awk '/libpam\.so/ {print $3}')")/security"
+sudo tee /etc/pam.d/hyprlock >/dev/null <<EOF
+auth     required $PAM_SECURITY/pam_unix.so
+account  required $PAM_SECURITY/pam_permit.so
+password required $PAM_SECURITY/pam_deny.so
+session  required $PAM_SECURITY/pam_permit.so
+EOF
+```
+
+Nix's `pam_unix.so` can't read `/etc/shadow` as a regular user.
+It calls the `unix_chkpwd` helper for that, and looks for it at the NixOS path `/run/wrappers/bin/unix_chkpwd`.
+Point that path to your distro's setuid/setgid `unix_chkpwd` with a `tmpfiles.d` rule, so it's recreated on every boot:
+
+```sh
+sudo tee /etc/tmpfiles.d/hyprlock-unix-chkpwd.conf >/dev/null <<EOF
+d  /run/wrappers/bin             0755 root root -
+L+ /run/wrappers/bin/unix_chkpwd -    -    -    - $(sudo sh -c 'command -v unix_chkpwd')
+EOF
+sudo systemd-tmpfiles --create /etc/tmpfiles.d/hyprlock-unix-chkpwd.conf
+```
+
+> [!NOTE]
+> `/etc/pam.d/hyprlock` contains a Nix store path.
+> If an upgrade changes hyprlock's `linux-pam` (`ldd "$(readlink -f "$(command -v hyprlock)")" | grep libpam`), rerun the first snippet,
+> otherwise hyprlock won't be able to unlock.
+
+> [!WARNING]
+> This service only checks your password with `pam_unix`.
+> Distro modules such as `pam_faillock` or `pam_fprintd` are not used.
+> If you need them, install hyprlock from your distro or build it against your system's `libpam` instead.
+
 ## Upgrading / updating
 
 In order to upgrade all your packages, you can run:
