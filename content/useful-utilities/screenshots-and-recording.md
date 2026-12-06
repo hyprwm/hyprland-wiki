@@ -9,7 +9,7 @@ This page lists commonly used tools for taking screenshots and recording the scr
 
 ### Hyprscreenshot
 
-[Hyprscreenshot](../../hypr-ecosystem/user-apps-and-utilities/hyprscreenshot) is our first-party screenshot tool.
+[Hyprscreenshot](../../hypr-ecosystem/user/hyprscreenshot) is our first-party screenshot tool.
 
 It supports annotations, copy / save, decorating, and more.
 
