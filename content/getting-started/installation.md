@@ -391,9 +391,9 @@ hyprgraphics
 hyprlang
 hyprcursor
 aquamarine
+hyprtoolkit
 xdg-desktop-portal-hyprland
 hyprwire
-hyprtoolkit
 hyprland
 ```
 
