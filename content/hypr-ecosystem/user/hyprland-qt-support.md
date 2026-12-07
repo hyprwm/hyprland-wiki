@@ -1,5 +1,5 @@
 ---
-weight: 100
+weight: 120
 title: hyprland-qt-support
 ---
 

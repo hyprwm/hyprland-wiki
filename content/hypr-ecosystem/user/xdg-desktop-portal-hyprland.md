@@ -1,5 +1,5 @@
 ---
-weight: 60
+weight: 80
 title: xdg-desktop-portal-hyprland
 ---
 

@@ -9,15 +9,17 @@ This page lists commonly used tools for taking screenshots and recording the scr
 
 ### Hyprscreenshot
 
-[Hyprscreenshot](../../hypr-ecosystem/user-apps-and-utilities/hyprscreenshot) is our first-party screenshot tool.
+[Hyprscreenshot](../../hypr-ecosystem/user/hyprscreenshot) is a hyprtoolkit-based screenshot utility.
 
-It supports annotations, copy / save, decorating, and more.
+It supports annotations, copy/save, decorating, and more.
 
-Example usage:
+{{% details title="Examples" closed="true" %}}
 
 ```lua
 hl.bind("Print", hl.dsp.exec_cmd('hyprscreenshot --notify'))
 ```
+
+{{% /details %}}
 
 ### Grim and swappy
 

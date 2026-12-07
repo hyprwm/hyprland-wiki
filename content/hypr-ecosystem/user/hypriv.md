@@ -1,10 +1,9 @@
 ---
-weight: 45
+weight: 60
 title: hypriv
 ---
 
-[hypriv](https://github.com/hyprwm/hypriv) is a simple image viewer for Wayland compositors
-written in hyprtoolkit.
+[hypriv](https://github.com/hyprwm/hypriv) is a simple image viewer for Wayland compositors written in hyprtoolkit.
 
 ## Usage
 

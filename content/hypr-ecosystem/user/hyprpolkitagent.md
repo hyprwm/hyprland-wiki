@@ -1,5 +1,5 @@
 ---
-weight: 90
+weight: 110
 title: hyprpolkitagent
 ---
 
