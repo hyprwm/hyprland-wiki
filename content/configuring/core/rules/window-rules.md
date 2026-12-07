@@ -27,6 +27,7 @@ The supported fields for the `match` table are:
 | --- | --- | --- |
 | class | Windows with `class` matching `RegEx` | [RegEx] |
 | content | Windows with specified content type (none, photo, video, game) | string |
+| csd | Windows that draw their own decorations (client-side decorations) | bool |
 | focus | Currently focused window | bool |
 | fullscreen | Fullscreen (covering or non-covering) windows | bool |
 | fullscreen_state_client | Windows with matching `fullscreenstate`. `0` - none, `1` - maximize, `2` - fullscreen, `3` - maximize and fullscreen | int |
@@ -143,6 +144,7 @@ Dynamic effects are re-evaluated every time a property changes.
 | confine_pointer | Locks the mouse cursor to the window. Mostly useful for keeping your mouse cursor locked to one monitor during gaming | bool | |
 | dim_around | Dims everything around the window. Meant for floating windows | bool | |
 | decorate | Whether to draw window decorations. (default: `true`) | bool | |
+| decorations | Space-separated list of [custom decorations](../../advanced-configuration/custom-decorations) to add to the window (e.g., `"titlebar"`) | string | |
 | focus_on_activate | Whether Hyprland should focus an app that requests to be focused | bool | |
 | idle_inhibit | Sets an idle inhibit rule. Modes: `"none"`, `"always"`, `"focus"`, `"fullscreen"` | string | |
 | immediate | Forces the window to allow tearing | bool | |
