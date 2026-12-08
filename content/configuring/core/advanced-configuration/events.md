@@ -33,6 +33,8 @@ Event list:
 | config.props_refreshed | Emitted when a prop refresh event is executed | bool: `true` if the [prop refresh](../lua-utilities/#prop-refresh) event is being executed as scheduled, `false` if executed prematurely with the Lua function |
 | config.reloaded | Emitted when the config has been reloaded **and applied** | None |
 | config.unload | Emitted just before the config is unloaded and Lua state torn down, i.e. on reload or shutdown, to close or save things before they are lost | None |
+| decoration.pointer_button | Emitted when a mouse button is pressed or released on a [custom decoration](../custom-decorations) | Window; string: decoration name; int: button; bool: pressed; number: x; number: y |
+| decoration.pointer_move | Emitted when the mouse moves over a [custom decoration](../custom-decorations) | Window; string: decoration name; number: x; number: y |
 | hyprland.shutdown | Emitted once before Hyprland exits | None |
 | hyprland.start | Emitted once on start | None |
 | input.keyboard.key | Emitted when a key is pressed or released | integer: XKB keycode; integer: Unix timestamp that the event occurred; integer: released (0), pressed (1), or repeated (2) |
