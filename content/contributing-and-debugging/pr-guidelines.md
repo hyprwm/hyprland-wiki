@@ -14,6 +14,37 @@ title: PR guidelines
 It is **mandatory** to follow our [AI Policy](https://github.com/hyprwm/.github/blob/main/policies/AI_USAGE.md).
 Failure to do so may lead to being banned from opening any PRs in the future!
 
+## Commits
+
+### Naming
+
+Please use `area/component: description` or `area: description` for broad changes.
+The area is usually the name of the first directory you are in after `src/`.
+
+Component segments must be nonempty and lowercase, with at most two slashes.
+The entire title must be at most 72 characters.
+
+Write your commit descriptions imperatively, starting with the action (e.g. "add", "fix", "preserve").
+Some examples:
+
+- `config/lua: fix missing type check for some_function`
+- `output/monitor: add a cool_thing setting for a cool thing`
+- `managers/seat: cleanup old definitions`
+
+If you have badly named commits, you will be asked to rebase and rename them.
+
+### Bisect-ability
+
+The build process must be able to complete successfully at every point in your PR's commit sequence.
+This allows us (and you) to more easily identify exactly where and when things break, via `git bisect` for example.
+
+> [!NOTE]
+> This applies even if you push your commits in batches!
+> Yes, CI will only run on the last commit in a batch, but for future bisection it is important that all intermediate commits can build too.
+
+Also, if you change your approach during the writing or review process, please squash and rebase or otherwise rearrange history so that your PR's commit sequence is sensible.
+In particular, avoid touching lines of code and then reverting them, since this just pollutes blame.
+
 ## Code Style
 
 Please read this if you are submitting a PR, in order to minimize the amount of style nits received, and save the time for the maintainers.
