@@ -24,7 +24,7 @@ Here follows an example of how to write your `hyprland.lua` contents directly in
               output   = monitor2,
               ${lib.optionalString (hostName == "deck") "transform = 3"}
           })
-    ''
+    '';
 }
 ```
 
