@@ -53,6 +53,7 @@ global
       ↳ fadePopupsIn - fade in for Wayland popup open
       ↳ fadePopupsOut - fade out for Wayland popup close
     ↳ fadeDpms - for controlling fade when dpms is toggled
+    ↳ fadeLockscreen - fade blur when the session is (un)locked
   ↳ border - for animating the border's color switch speed
   ↳ borderangle - for animating the border's gradient angle - styles: once (default), loop
   ↳ shadowangle - for animating the shadow's gradient angle - styles: once (default), loop
