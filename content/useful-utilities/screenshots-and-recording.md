@@ -21,6 +21,28 @@ hl.bind("Print", hl.dsp.exec_cmd('hyprscreenshot --notify'))
 
 {{% /details %}}
 
+### Grimblast
+
+[Grimblast](https://github.com/hyprwm/contrib/tree/main/grimblast) is a community-contributed script from [hyprwm/contrib](https://github.com/hyprwm/contrib).
+It wraps `grim`, `slurp` and `wl-copy`, and reads window and monitor geometry from `hyprctl`, so one command captures the active window, the active output, every screen or a selected area.
+Each capture can be copied to the clipboard, saved to a file, or both.
+Run `grimblast check` to see which of its dependencies are missing.
+
+{{% details title="Examples" closed="true" %}}
+
+```lua
+-- Copy a selected area or a clicked window, freezing the screen while you select (needs hyprpicker):
+hl.bind("Print", hl.dsp.exec_cmd("grimblast --notify --freeze copy area"))
+
+-- Copy the active window and save it to XDG_SCREENSHOTS_DIR or XDG_PICTURES_DIR:
+hl.bind("SUPER + Print", hl.dsp.exec_cmd("grimblast --notify copysave active"))
+
+-- Save the active monitor:
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grimblast --notify save output"))
+```
+
+{{% /details %}}
+
 ### Grim and swappy
 
 [Grim](https://gitlab.freedesktop.org/emersion/grim) is a simple Wayland screenshot tool.
