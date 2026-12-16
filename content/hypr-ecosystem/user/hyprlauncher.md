@@ -31,6 +31,13 @@ Config categories and their values:
 | Option | Description | Type | Default |
 | -- | -- | -- | -- |
 | `grab_focus` | Whether to force a full keyboard focus grab. | bool | `true` |
+| `show_apps_on_open` | Show results from default finder when search is empty | bool | `false` |
+
+#### Locale
+
+| Option | Description | Type | Default |
+| -- | -- | -- | -- |
+| `override` | E.g. `it_IT`. Leave empty to use the system locale | string | [[Empty]] |
 
 #### Cache
 
@@ -40,7 +47,7 @@ Config categories and their values:
 
 #### Finders
 
-Available finders: `math`, `desktop`, `unicode`.
+Available finders: `math`, `desktop`, `unicode`, `font`.
 
 Prefixes can only be one character.
 
@@ -53,6 +60,7 @@ Prefixes can only be one character.
 | `font_prefix` | Prefix for the font finder to be used. | string | `'` |
 | `desktop_launch_prefix` | Launch prefix for each desktop app, e.g. `uwsm app -- `. | string | [[Empty]] |
 | `desktop_icons` | Whether to enable desktop icons in the results. | bool | `true` |
+| `desktop_terminal` | Terminal (e.g. `kitty`) for `.desktop` files with `Terminal=true` (e.g. vim or htop) | string | [[Empty]] |
 
 #### UI
 
