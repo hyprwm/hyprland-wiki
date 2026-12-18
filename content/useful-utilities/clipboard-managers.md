@@ -202,11 +202,11 @@ wl-clip-persist --clipboard primary
 
 ## cursor-clip
 
-Start by adding the following to your autostarts: `cursor-clip --daemon`
+Start by adding the following to your autostarts: `cursor-clip-daemon`
 
 This starts the background daemon that monitors clipboard changes.
 
-To bind `cursor-clip` to a hotkey for quick access, you can add a keybind to run `cursor-clip` to your Hyprland config.
+To bind `cursor-clip` to a hotkey for quick access, you can add a keybind to run `cursor-clip-toggle` to your Hyprland config.
 
 When triggered, `cursor-clip` will automatically position its overlay window at your current mouse location, providing a Windows 11-style clipboard history interface.
 The overlay supports all clipboard formats including text, images, and files, with a native GNOME design built using GTK4 and Libadwaita.
