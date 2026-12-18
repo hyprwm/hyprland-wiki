@@ -839,13 +839,6 @@ Category: `debug`
 | suppress_errors | If enabled, Hyprland will not display config file parsing errors | bool | `false` | |
 | vfr | Controls the VFR status of Hyprland. Heavily recommended to leave enabled to conserve resources | bool | `true` | |
 
-### Experimental
-
-Category: `experimental`
-<!-- SORT: just do whatever you want here -->
-| Name | Description | Type | Default | Limits |
-| --- | --- | --- | --- | --- |
-| wp_cm_1_2 | Allow wp-cm-v1 version 2 | bool | `false` | |
 
 ### More
 
