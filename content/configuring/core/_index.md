@@ -143,7 +143,7 @@ However, some errors cannot be handled cleanly:
 - Runtime Hyprland type errors will continue execution and pop an error (e.g., passing a string instead of a float to `hl.*`).
 - Runtime errors during async execution (e.g., a keybind function) will pop a notification about the error.
 
-If an errors occurs before any of the binds were registered, Hyprland will register a few emergency keybinds: `SUPER + Q` to open terminal, `SUPER + R` to open hyprlauncher, and `SUPER + M` to exit Hypland.
+If an error occurs before any of the binds were registered, Hyprland will register a few emergency keybinds: `SUPER + Q` to open terminal, `SUPER + R` to open hyprlauncher, and `SUPER + M` to exit Hyprland.
 This will be mentioned in the error popup.
 
 #### Infinite loops, reentrant events
