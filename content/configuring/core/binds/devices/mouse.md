@@ -36,7 +36,7 @@ Some dispatchers rely on mouse movement and need to have `mouse` flag set to `tr
 
 ```lua
 hl.config({
-    binds {
+    binds = {
         -- Fire a drag event only after dragging for more than 10px
         drag_threshold = 10
     }
