@@ -10,6 +10,14 @@ title: Core
 The config is located in `$XDG_CONFIG_HOME/hypr/hyprland.lua`.
 In most cases, that maps to `~/.config/hypr/hyprland.lua`.
 
+It is also possible to store a Hyprland configuration in any of your `$XDG_CONFIG_DIRS`, most commonly `/etc/xdg/hypr/hyprland.lua`.
+This is useful for having one Hyprland config across multiple users on the system.
+Any user can override it by writing their own Hyprland config to the usual `$XDG_CONFIG_HOME` dir.
+
+Alternatively, the `HYPRLAND_CONFIG` environment variable can also be used.
+
+These environment variables need to be set **BEFORE** starting Hyprland, so setting these through `hl.env()` will not work!
+
 You can pass arguments while starting Hyprland (`start-hyprland`), but you must pass your arguments after `--`.
 For instance, to use `--config` (or `-c`) to make Hyprland load a non-default config, you might use `start-hyprland -- --config ~/myRices/medium_rare/hyprland.lua`.
 
