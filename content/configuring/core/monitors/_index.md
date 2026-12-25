@@ -18,7 +18,7 @@ All fields beyond `output` are optional and fall back to sensible defaults.
 | mirror | Output name to mirror | string | [[Empty]] |
 | bitdepth | Bit depth. Options: `8`/`10` | int | `8` |
 | cm | Color management preset | string | `"srgb"` |
-| sdr_eotf | SDR transfer function Options: `"default"`/`"gamma22"`/`"srgb"` | string | `"default"` |
+| sdr_eotf | SDR transfer function. `"auto"` follows `render:cm_sdr_eotf`. Options: `"auto"`/`"gamma22"`/`"srgb"` | string | `"auto"` |
 | vrr | VRR modes | int | `0` |
 | icc | Absolute path to an ICC profile | string | [[Empty]] |
 | reserved_area | Reserved area: `int` for all sides or table | css_gaps | `0` |
