@@ -41,7 +41,7 @@ hl.monitor({
 ```
 
 The default transfer function assumed to be in use on an SDR display for sRGB content is defined by `sdr_eotf`.
-The default (`"default"`) follows `render:cm_sdr_eotf`.
+The default (`"auto"`) follows `render:cm_sdr_eotf`, which defaults to Gamma 2.2.
 This can be changed to piecewise sRGB with `"srgb"`, or Gamma 2.2 with `"gamma22"`.
 
 If your monitor supports it, `bitdepth = 10` is recommended for better colorspace handling.
@@ -71,6 +71,6 @@ hl.monitor({ output = "DP-1", icc = "/path/to/icc.icm" })
 
 Please note:
 - Path needs to be absolute.
-- Having an ICC applied will automatically force `sdr_eotf` to `sRGB` for that monitor (for color accuracy).
+- `sdr_eotf` has no effect on a monitor with an ICC applied. SDR apps are decoded according to `render:cm_sdr_eotf`.
 - Having an ICC applied overrides the CM preset.
 - ICCs are fundamentally incompatible with HDR gaming. Funky stuff may happen.

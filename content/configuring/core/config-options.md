@@ -725,7 +725,7 @@ Category: `render`
 | async_commit | Send DRM commits asynchronously when possible, reducing hw cursor latency | bool | `false` | |
 | cm_auto_hdr | Auto-switch to HDR in fullscreen when needed. `0` - disabled, `1` - switch to `hdr`, `2` - switch to `hdredid` | int | `1` | [0 - 2] |
 | cm_enabled | Whether the color management pipeline should be enabled or not. Requires restart | bool | `true` | |
-| cm_sdr_eotf | Default transfer function for displaying SDR apps. `default` - Use default value (sRGB), `gamma22` - treat unspecified as Gamma 2.2, `gamma22force` - treat unspecified and sRGB as Gamma 2.2, `srgb` - treat unspecified as sRGB. Options: `"default"`/`"gamma22"`/`"gamma22force"`/`"srgb"` | string | `"default"` | |
+| cm_sdr_eotf | Default transfer function for displaying SDR apps. `gamma22` - treat unspecified and sRGB from color management v1 clients as Gamma 2.2, `gamma22force` - treat unspecified and all sRGB as Gamma 2.2, `srgb` - treat unspecified as sRGB, `default` - same as `srgb`. Options: `"gamma22"`/`"gamma22force"`/`"srgb"`/`"default"` | string | `"gamma22"` | |
 | ctm_animation | Whether to enable a fade animation for CTM changes (hyprsunset). 2 means "auto" which disables them on NVIDIA | int | `2` | [0 - 2] |
 | commit_timing_enabled | Enable commit timing proto. Requires restart | bool | `true` | |
 | direct_scanout | Enables direct scanout. Direct scanout attempts to reduce lag when there is only one fullscreen application on a screen (game). It is also recommended to set this to false if the fullscreen application shows graphical glitches. `0` - disabled, `1` - enabled, `2` - auto (enabled with content type 'game') | int | `0` | [0 - 2] |
