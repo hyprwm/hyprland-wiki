@@ -157,7 +157,7 @@ Dynamic effects are re-evaluated every time a property changes.
 | no_blur | Disables blur for the window | bool | |
 | no_dim | Disables window dimming for the window | bool | |
 | no_focus | Disables focus to the window | bool | |
-| no_follow_mouse | Prevents the window from being focused when the mouse moves over it when `input.follow_mouse=1` is set | bool | |
+| no_follow_mouse | Prevents the window from being focused when the mouse moves over it | bool | |
 | no_glow | Disables glow for the window | bool | |
 | no_max_size | Removes max size limitations | bool | |
 | no_screen_share | Hides the window and its popups from screen sharing by drawing black rectangles in their place | bool | |
