@@ -33,6 +33,7 @@ Check out the wiki pages for each app, or their GitHub repo.
 ### Dev Libraries and Toolkits
 
 - [hyprtoolkit](./dev/hyprtoolkit) | [GitHub](https://github.com/hyprwm/hyprtoolkit)
+- [hyprtoolkit-lua](./dev/hyprtoolkit-lua) | [GitHub](https://github.com/hyprwm/hyprtoolkit-lua)
 - [hyprutils](./dev/hyprutils) | [GitHub](https://github.com/hyprwm/hyprutils)
 - [hyprlang](./dev/hyprlang) | [GitHub](https://github.com/hyprwm/hyprlang)
 - [hyprwayland-scanner](./dev/hyprwayland-scanner) | [GitHub](https://github.com/hyprwm/hyprwayland-scanner)

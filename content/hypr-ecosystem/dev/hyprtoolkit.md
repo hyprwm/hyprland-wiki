@@ -10,6 +10,8 @@ It's recommended you are familiar with C++ before developing an app with hyprtoo
 
 For user documentation, see the [hyprtoolkit user docs](../../user/hyprtoolkit).
 
+To write hyprtoolkit apps in Lua instead, see [hyprtoolkit-lua](../hyprtoolkit-lua).
+
 ## Getting Started
 
 _If you prefer living off of examples, see the `tests/` directory in the hyprtoolkit repo._

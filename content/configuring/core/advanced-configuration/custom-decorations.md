@@ -35,8 +35,9 @@ hl.decoration.register("my_bar", {
 hl.window_rule({ match = { class = ".*" }, decorations = "my_bar" })
 ```
 
-`require("hyprtoolkit")` gives you the [hyprtoolkit-lua](https://github.com/hyprwm/hyprtoolkit-lua) bindings.
-See its README for the full list of widgets and methods.
+`require("hyprtoolkit")` gives you the [hyprtoolkit-lua](../../../../hypr-ecosystem/dev/hyprtoolkit-lua) bindings.
+See their docs for the full list of widgets and methods.
+Hyprland owns the backend and the windows, so `Backend.create()` and `WindowBuilder` aren't available here.
 
 ## The spec
 
