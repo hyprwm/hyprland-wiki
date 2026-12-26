@@ -92,7 +92,7 @@ See [the GitHub repo's readme](https://github.com/hyprwm/xdg-desktop-portal-hypr
 
 XDPH is automatically started by D-Bus, once Hyprland starts.
 
-To check if everything is OK is, try to screenshare anything, or opening OBS and select the PipeWire source.
+To check if everything is OK, try to screenshare anything, or opening OBS and select the PipeWire source.
 If XDPH is running, a Qt menu will pop up asking you what to share.
 
 XDPH will work on other wlroots compositors, but features available only on Hyprland will not work (e.g., window sharing).
