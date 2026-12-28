@@ -73,7 +73,7 @@ This essentially means that it is always the `initialTitle` and `initialClass` w
 | fullscreen_state | Sets the fullscreen mode for the internal client (e.g., `"1 2"`). Values: `0` none, `1` maximize, `2` fullscreen, `3` maximize and fullscreen | string |
 | group | Sets window group properties. See [group options](#group-window-rule-options) below | string |
 | maximize | Maximizes a window | bool |
-| monitor | Sets the monitor on which a window should open (e.g., `"1"`, `"DP-1"`). Can be suffixed with `" silent"` | string |
+| monitor | Sets the monitor on which a window should open (e.g., `"1"`, `"DP-1"`). The `"unset"` keyword can be used as the monitor value to keep the window on its current monitor. The "silent" keyword can be used after the effect to move the matched window without switching focus to it. The "silent" keyword is ignored when the value is `"unset"` | string |
 | move | Moves a floating window to the given monitor-local coordinates. See [position and size](#position-and-size) below | table or string |
 | no_close_for | Makes the window uncloseable with `killactive` for a given number of ms on open | int |
 | no_initial_focus | Disables the initial focus to the window | bool |
@@ -83,7 +83,7 @@ This essentially means that it is always the `initialTitle` and `initialClass` w
 | size | Resizes a floating window. See [position and size](#position-and-size) below | table or string |
 | suppress_event | Ignores specific events. Space-separated: `"fullscreen"`, `"maximize"`, `"activate"`, `"activatefocus"`, `"fullscreenoutput"`, `"x11configurerequest"` | string |
 | tile | Tiles a window | bool |
-| workspace | Sets the workspace on which a window should open. Can also be `"unset"` or suffixed with `" silent"` | string |
+| workspace | Sets the workspace on which a window should open. The `"unset"` keyword can be used as the workspace value to unset the requested workspace. The "silent" keyword can be used after the effect to move the matched window without switching focus to it | string |
 
 #### Position and size
 
