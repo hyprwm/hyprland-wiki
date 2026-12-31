@@ -5,19 +5,15 @@ aliases:
     - /configuring/core/monitors/colors/
 ---
 
-By default, many modern monitors and TVs use very wide color gamuts.
-This can make your display look super vibrant, and in some cases more pleasing to the eye.
-However, it isn't accurate.
-For example, it can make skin tones look extremely oversaturated.
-Hyprland provides an assortment of color management (CM) options to help with this.
+Many modern monitors and TVs stretch sRGB content across their wider color gamut.
+This can look more vibrant, but it makes colors oversaturated, which is most noticeable on skin tones.
+Hyprland provides an assortment of color management (CM) options for accurate color reproduction.
 
 This page will help you configure Hyprland for accurate colors in SDR, as well as setting up HDR.
 
-> [!WARNING]
+> [!NOTE]
 > Accurate colors will look less vibrant than what your monitor shows by default.
 > This is expected, and not a bug!
-> HDR also needs a monitor with good contrast, such as OLED or Mini-LED.
-> On most other monitors, it will likely look worse than SDR.
 
 ## Accurate colors in SDR
 
@@ -161,6 +157,12 @@ To avoid this, you can either:
 Proper CM in DS needs [DRM Color Pipeline support](https://github.com/hyprwm/Hyprland/discussions/16942), which Hyprland doesn't have yet.
 
 ## HDR
+
+> [!NOTE]
+> Many monitors advertise HDR support, but can only accept an HDR signal, not display it well.
+> For good HDR, you need high contrast (OLED or Mini-LED), high peak brightness and a wide color gamut.
+> Check reviews of your monitor, such as those from [RTINGS](https://www.rtings.com/monitor) or [Monitors Unboxed](https://www.youtube.com/@monitorsunboxed).
+> If yours falls short, HDR will likely look worse than SDR. Simply keep HDR disabled.
 
 Automatic HDR is enabled by default.
 If everything is configured correctly, your monitor will switch into HDR when the fullscreen content is HDR.
