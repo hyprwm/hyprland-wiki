@@ -17,7 +17,7 @@ This page will help you configure Hyprland for accurate colors in SDR, as well a
 
 ## Accurate colors in SDR
 
-Accurate colors in SDR means clamping sRGB content to the sRGB gamut, instead of letting it stretch across your display's entire range of colors.
+Accurate colors in SDR means clamping sRGB content to the sRGB gamut.
 Either Hyprland or your monitor can do this clamping, and both have their own downsides.
 
 | Clamped by | `cm` | Monitor color profile |
@@ -26,9 +26,6 @@ Either Hyprland or your monitor can do this clamping, and both have their own do
 | Hyprland | `edid` | Native / wide gamut |
 
 If you play games with [direct scanout](#direct-scanout-with-color-management) enabled, clamping with your monitor is the better choice, as your colors will stay the same in fullscreen.
-
-Don't combine `edid` with your monitor's sRGB mode.
-The colors get clamped twice, and will look dull.
 
 ### Clamping with your monitor
 
@@ -54,6 +51,9 @@ Set `cm` to `edid`, and select the native or wide gamut color profile in your mo
 hl.monitor({ output = "DP-1", cm = "edid" })
 ```
 
+Don't combine `edid` with your monitor's sRGB mode.
+The colors get clamped twice, and will look dull.
+
 Hyprland will use the primaries from your display's EDID to clamp your colors.
 This is similar to "Auto Color Management (ACM)" in Windows 11, and the "Built-in" color profile in KWin.
 
@@ -72,8 +72,7 @@ The downsides are:
 Some monitors and TVs support a third option, which is wide color gamut (WCG) / BT2020 in SDR.
 For this, set `cm` to `wide`.
 
-If your monitor doesn't support WCG in SDR, `wide` will look very desaturated compared to the options above.
-If this is the case for you, don't use `wide`, and stick with one of the other options instead.
+If `wide` looks very desaturated, your monitor doesn't support this, so use one of the options above instead.
 
 ## Direct scanout with color management
 
@@ -107,6 +106,8 @@ Using the other presets is not recommended unless you know what you're doing!
 | `adobe` | Adobe RGB primaries |
 | `hdr` | BT2020 primaries and PQ transfer function, see [HDR](#hdr) |
 
+You can check which preset is active with `hyprctl monitors`, under `colorManagementPreset`.
+
 ## ICC profiles
 
 > [!WARNING]
@@ -124,7 +125,7 @@ For the best results, use a profile measured on your own unit, with the same OSD
 
 Please note:
 
-- `icc` overrides `cm`, and turns off auto HDR for that monitor
+- ICC profiles and HDR can't be active together: `icc` overrides `cm`, and turns off auto HDR for that monitor
 - `sdr_eotf` has no effect with an ICC profile, SDR apps follow `render.cm_sdr_eotf` instead
 
 ## Gamma curve
@@ -154,19 +155,16 @@ There are two quirks with 10 bit:
 - Colors registered in Hyprland (e.g. the border color) do _not_ support 10 bit
 - Many applications do _not_ support 10 bit screen capture, so Hyprland captures in 8 bit by default (`misc.screencopy_force_8b`)
 
-These don't really have much effect though, so feel free to use bitdepth 10 as you please.
-
 ## HDR
 
 > [!NOTE]
 > Many monitors advertise HDR support, but can only accept an HDR signal, not display it well.
 > For good HDR, you need high contrast (OLED or Mini-LED), high peak brightness and a wide color gamut.
 > Check reviews of your monitor, such as those from [RTINGS](https://www.rtings.com/monitor) or [Monitors Unboxed](https://www.youtube.com/@monitorsunboxed).
-> If yours falls short, HDR will likely look worse than SDR. Simply keep HDR disabled.
+> If yours falls short, HDR will likely look worse than SDR, so set `render.cm_auto_hdr` to `0` to keep your monitor in SDR.
 
 Auto HDR is enabled by default.
 If everything is configured correctly, your monitor will switch into HDR when the fullscreen content is HDR.
-If you don't like this behavior, set `render.cm_auto_hdr` to `0`, so that your monitor stays in SDR.
 
 You can also set `cm` to `hdr` to use HDR all the time.
 We don't really recommend this, as it causes unnecessary complications with displaying SDR content, but it may work well for some.
@@ -196,7 +194,7 @@ They are applied on top of the correct conversion, and make it less accurate.
 ### HDR in games
 
 Valve's Proton doesn't support native Wayland, which is needed for HDR in Hyprland without `gamescope`.
-Use [Proton-GE](https://github.com/GloriousEggroll/proton-ge-custom) or [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos) instead, and set these launch options in Steam:
+Use [Proton-GE](https://github.com/GloriousEggroll/proton-ge-custom#enable-hdr) or [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos#readme) instead, and set these launch options in Steam:
 
 ```plain
 # Proton-GE
@@ -210,8 +208,6 @@ Then, enable HDR in the game's own settings.
 
 The HDR variables are needed for auto HDR.
 Your monitor is still in SDR when the game starts, so without them the game won't offer HDR, and Hyprland will never switch to it.
-
-For more details and other options, see the READMEs of [Proton-GE](https://github.com/GloriousEggroll/proton-ge-custom#enable-hdr) and [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos#readme).
 
 Some games report a wrong maximum luminance, which makes them look too dark or blown out.
 Set the peak brightness in the game's settings to match your monitor first.
@@ -296,5 +292,3 @@ Then compare your colors in SDR, and switch between SDR and HDR content:
 | SDR content is too dim in HDR | `sdr_max_luminance` is too low | [SDR content in HDR](#sdr-content-in-hdr) |
 | HDR doesn't turn on in a game | The game isn't offered HDR | [HDR in games](#hdr-in-games) |
 | HDR doesn't turn on in mpv | mpv isn't told that HDR is available | [HDR in mpv](#hdr-in-mpv) |
-
-You can check which preset is active with `hyprctl monitors`, under `colorManagementPreset`.
