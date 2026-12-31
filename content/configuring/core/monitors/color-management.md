@@ -232,13 +232,19 @@ hl.window_rule({
 ```
 
 By default, mpv will then use HDR for SDR videos in fullscreen too.
-To keep those in SDR, add this profile to the end of your `mpv.conf`:
+To keep those in SDR, add this to the top of your `mpv.conf`, before any profiles:
 
 ```ini
-[sdr]
-profile-cond=get("video-params/gamma") and get("video-params/gamma") ~= "pq" and get("video-params/gamma") ~= "hlg"
-profile-restore=copy
 target-colorspace-hint-mode=source
+```
+
+Then add this profile to the end, so that mpv still tonemaps HDR videos:
+
+```ini
+[hdr]
+profile-cond=get("video-params/gamma") == "pq" or get("video-params/gamma") == "hlg"
+profile-restore=copy
+target-colorspace-hint-mode=target
 ```
 
 If you use `cm = "hdr"` all the time, you don't need any of this.
