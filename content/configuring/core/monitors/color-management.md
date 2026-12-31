@@ -108,7 +108,7 @@ For the best results, use a profile measured on your own unit, with the same OSD
 
 Please note:
 
-- `icc` overrides `cm`, and turns off automatic HDR for that monitor
+- `icc` overrides `cm`, and turns off auto HDR for that monitor
 - `sdr_eotf` has no effect with an ICC profile, SDR apps follow `render.cm_sdr_eotf` instead
 
 ## Gamma curve
@@ -164,7 +164,7 @@ Proper CM in DS needs [DRM Color Pipeline support](https://github.com/hyprwm/Hyp
 > Check reviews of your monitor, such as those from [RTINGS](https://www.rtings.com/monitor) or [Monitors Unboxed](https://www.youtube.com/@monitorsunboxed).
 > If yours falls short, HDR will likely look worse than SDR. Simply keep HDR disabled.
 
-Automatic HDR is enabled by default.
+Auto HDR is enabled by default.
 If everything is configured correctly, your monitor will switch into HDR when the fullscreen content is HDR.
 If you don't like this behavior, set `render.cm_auto_hdr` to `0`, so that your monitor stays in SDR.
 
@@ -208,7 +208,7 @@ PROTON_ENABLE_WAYLAND=1 DXVK_HDR=1 %command%
 
 Then, enable HDR in the game's own settings.
 
-The HDR variables are needed for automatic HDR.
+The HDR variables are needed for auto HDR.
 Your monitor is still in SDR when the game starts, so without them the game won't offer HDR, and Hyprland will never switch to it.
 
 For more details and other options, see the READMEs of [Proton-GE](https://github.com/GloriousEggroll/proton-ge-custom#enable-hdr) and [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos#readme).
@@ -220,20 +220,30 @@ It has no effect in direct scanout, as Hyprland isn't rendering the game.
 
 ### HDR in mpv
 
-If you use automatic HDR, mpv needs `target-colorspace-hint-mode=source` for HDR videos, otherwise Hyprland will not switch to HDR.
-Add this profile to the end of your `mpv.conf`, so that it only applies to HDR videos:
+mpv has more advanced tone mapping than Hyprland, so it's best to let mpv adapt HDR videos to your monitor.
+To do this with auto HDR, mpv needs to know that HDR is available before your monitor switches to it.
+Tell it with the `prefer_hdr` [window rule](../../rules/window-rules):
+
+```lua
+hl.window_rule({
+    match = { class = "mpv" },
+    prefer_hdr = true,
+})
+```
+
+By default, mpv will then use HDR for SDR videos in fullscreen too.
+To keep those in SDR, add this profile to the end of your `mpv.conf`:
 
 ```ini
-[hdr]
-profile-cond=get("video-params/gamma") == "pq" or get("video-params/gamma") == "hlg"
+[sdr]
+profile-cond=get("video-params/gamma") and get("video-params/gamma") ~= "pq" and get("video-params/gamma") ~= "hlg"
 profile-restore=copy
 target-colorspace-hint-mode=source
 ```
 
-If you use `cm = "hdr"` all the time, you don't need this profile.
-Leaving the option at its default lets mpv tonemap videos using your monitor's luminance.
+If you use `cm = "hdr"` all the time, you don't need any of this.
 
-### Disabling automatic HDR for an app
+### Disabling auto HDR for an app
 
 Some apps trigger HDR in fullscreen when they shouldn't.
 You can stop this with the `no_auto_hdr` [window rule](../../rules/window-rules):
@@ -279,6 +289,6 @@ Then compare your colors in SDR, and switch between SDR and HDR content:
 | Shadows are too dark or too bright | Wrong gamma curve | [Gamma curve](#gamma-curve) |
 | SDR content is too dim in HDR | `sdr_max_luminance` is too low | [SDR content in HDR](#sdr-content-in-hdr) |
 | HDR doesn't turn on in a game | The game isn't offered HDR | [HDR in games](#hdr-in-games) |
-| HDR doesn't turn on in mpv | mpv follows the SDR desktop | [HDR in mpv](#hdr-in-mpv) |
+| HDR doesn't turn on in mpv | mpv isn't told that HDR is available | [HDR in mpv](#hdr-in-mpv) |
 
 You can check which preset is active with `hyprctl monitors`, under `colorManagementPreset`.

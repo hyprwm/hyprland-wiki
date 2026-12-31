@@ -153,7 +153,7 @@ Dynamic effects are re-evaluated every time a property changes.
 | min_size | Sets the minimum size for floating windows. See [position and size](#position-and-size) above | table or string | |
 | nearest_neighbor | Forces nearest-neighbor filtering | bool | |
 | no_anim | Disables animations for the window | bool | |
-| no_auto_hdr | Disables AutoHDR for the window. This is useful to stop programs like `foot` triggering AutoHDR when they are fullscreened | bool | |
+| no_auto_hdr | Disables auto HDR for the window. This is useful to stop programs like `foot` triggering auto HDR when they are fullscreened | bool | |
 | no_blur | Disables blur for the window | bool | |
 | no_dim | Disables window dimming for the window | bool | |
 | no_focus | Disables focus to the window | bool | |
@@ -170,6 +170,7 @@ Dynamic effects are re-evaluated every time a property changes.
 | opaque | Set `decoration.active/inactive/fullscreen_opacity` to `1` for this window | bool | |
 | force_rgbx | Disables the window's own transparency *(not Hyprland's given transparency, in contrast to the opaque rule)* | bool | |
 | persistent_size | For floating windows, internally store their size. When a new floating window opens with the same class and title, restore the saved size | bool | |
+| prefer_hdr | Tells the app that HDR is preferred while its window is fullscreen, like `render.cm_auto_hdr = 3`, but only for this window. Needs `render.cm_auto_hdr` to be enabled. See [HDR in mpv](../../monitors/color-management#hdr-in-mpv) for an example | bool | |
 | render_unfocused | Forces the window to think it's being rendered when it's not visible | bool | |
 | rounding | Forces X pixels of rounding, ignoring the default | int / `{ top_left?, top_right?, bottom_left?, bottom_right?}` | |
 | rounding_power | Overrides the rounding power for the window | float | |
