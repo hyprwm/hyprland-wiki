@@ -75,6 +75,22 @@ For this, set `cm` to `wide`.
 If your monitor doesn't support WCG in SDR, `wide` will look very desaturated compared to the options above.
 If this is the case for you, don't use `wide`, and stick with one of the other options instead.
 
+## Direct scanout with color management
+
+Direct scanout (DS) sends a fullscreen app's image straight to your monitor, skipping Hyprland's rendering.
+By default, this also skips all CM done by Hyprland in SDR.
+If you enabled `render.direct_scanout` and use `edid`, you will see a noticeable (and incorrect) increase in saturation when an app enters DS.
+
+To avoid this, you can either:
+
+- Use [your monitor's sRGB mode](#clamping-with-your-monitor), so that Hyprland has nothing to convert
+- Disable DS
+- Set `render.non_shader_cm` to `2`.
+  This makes your GPU's display hardware convert the colors in DS.
+  They will be closer, but likely still not fully correct
+
+Proper CM in DS needs [DRM Color Pipeline support](https://github.com/hyprwm/Hyprland/discussions/16942), which Hyprland doesn't have yet.
+
 ## CM presets
 
 `srgb`, `edid` and `wide` are explained above.
@@ -139,22 +155,6 @@ There are two quirks with 10 bit:
 - Many applications do _not_ support 10 bit screen capture, so Hyprland captures in 8 bit by default (`misc.screencopy_force_8b`)
 
 These don't really have much effect though, so feel free to use bitdepth 10 as you please.
-
-## Direct scanout with color management
-
-Direct scanout (DS) sends a fullscreen app's image straight to your monitor, skipping Hyprland's rendering.
-By default, this also skips all CM done by Hyprland in SDR.
-If you enabled `render.direct_scanout` and use `edid`, you will see a noticeable (and incorrect) increase in saturation when an app enters DS.
-
-To avoid this, you can either:
-
-- Use [your monitor's sRGB mode](#clamping-with-your-monitor), so that Hyprland has nothing to convert
-- Disable DS
-- Set `render.non_shader_cm` to `2`.
-  This makes your GPU's display hardware convert the colors in DS.
-  They will be closer, but likely still not fully correct
-
-Proper CM in DS needs [DRM Color Pipeline support](https://github.com/hyprwm/Hyprland/discussions/16942), which Hyprland doesn't have yet.
 
 ## HDR
 
