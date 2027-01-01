@@ -22,8 +22,8 @@ All fields beyond `output` are optional and fall back to sensible defaults.
 | vrr | VRR modes | int | `0` |
 | icc | Absolute path to an ICC profile | string | [[Empty]] |
 | reserved_area | Reserved area: `int` for all sides or table | css_gaps | `0` |
-| supports_wide_color | Force wide color gamut (-1 = off, 0 = auto, 1 = on, 2 = on and always signal BT2020). See the [note](./color-management#black-screen-when-toggling-hdr) before using `2` | int | `0` |
-| supports_hdr | Force HDR support. -1 = off, 0 = auto, 1 = on. Options: [-1 - 1] | int | `0` |
+| supports_wide_color | Force wide color gamut (-1 = off, 0 = use what the EDID says, 1 = on, 2 = on and always signal BT2020) | int | `0` |
+| supports_hdr | Force HDR support. -1 = off, 0 = use what the EDID says, 1 = on. Options: [-1 - 1] | int | `0` |
 | sdrbrightness | SDR brightness in HDR mode | float | `1.0` |
 | sdrsaturation | SDR saturation in HDR mode | float | `1.0` |
 | sdr_min_luminance | SDR minimum luminance for SDR→HDR mapping | float | `0.2` |
