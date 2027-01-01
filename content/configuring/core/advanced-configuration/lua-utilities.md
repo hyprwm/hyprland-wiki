@@ -26,6 +26,7 @@ end)
 ### Convenience functions
 
 Hyprland exposes the following convenience functions:
+- `hl.get_binds()`
 - `hl.get_config()`
 - `hl.get_active_window()`
 - `hl.get_windows()`
