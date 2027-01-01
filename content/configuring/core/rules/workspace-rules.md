@@ -39,6 +39,8 @@ hl.workspace_rule({
 | no_rounding | Whether to disable rounded windows | bool | |
 | no_shadow | Whether to disable shadows | bool | |
 | persistent | Keep this workspace alive even if empty and inactive | bool | |
+| single_window_aspect_ratio | Overrides `layout:single_window_aspect_ratio` for this workspace. A value of `0 0` disables it here even when the global option is set | vec2 | |
+| single_window_aspect_ratio_tolerance | Overrides `layout:single_window_aspect_ratio_tolerance` for this workspace | float | [0.0 - 1.0] |
 
 {{% details title="Examples" closed="true" %}}
 
@@ -61,3 +63,15 @@ Use workspace rules to set per-workspace layouts:
 hl.workspace_rule({ workspace = "2", layout = "scrolling" })
 hl.workspace_rule({ workspace = "3", layout = "dwindle" })
 ```
+
+### Per-workspace single-window aspect ratio
+
+Use `single_window_aspect_ratio` to override the global `layout:single_window_aspect_ratio` on a workspace:
+
+```lua
+hl.workspace_rule({ workspace = "3", single_window_aspect_ratio = "1 1" })
+```
+
+A value of `0 0` disables the ratio on that workspace even when the global option is set.
+The tolerance can be overridden on the workspace the same way with `single_window_aspect_ratio_tolerance`.
+Workspaces without either rule follow the global option.
