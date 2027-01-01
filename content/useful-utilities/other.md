@@ -1,9 +1,17 @@
 ---
 weight: 120
 title: Other
+aliases:
+  - /useful-utilities/color-pickers/
 ---
 
 Here you will find links to some other projects that may not fit into any of the above categories.
+
+### Color pickers
+
+[hyprpicker](../../hypr-ecosystem/user/hyprpicker) by _hyprwm_:
+Dead simple to use.
+Launch, click, and you're done.
 
 ### Workspace management
 
