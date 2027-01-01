@@ -34,6 +34,8 @@ You can also pass through a real GPU to make it work.
 
 Please bear in mind that 3D acceleration in VMs may be pretty slow.
 
+See [Running in a VM](../running-in-a-vm) for an example setup with `libvirt`.
+
 ## Launching Hyprland
 
 Hyprland can be executed by typing `start-hyprland` in your TTY.
