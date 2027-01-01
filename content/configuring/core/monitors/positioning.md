@@ -9,8 +9,39 @@ title: Positioning
 
 ## Position
 
-The position is calculated with the scaled (and transformed) resolution, meaning if you want your 4K monitor with scale 2 to the left of your 1080p one, you'd use the position `1920x0` for the second screen (3840 / 2).
-If the monitor is also rotated 90 degrees (vertical), you'd use `1080x0`.
+The `position` field gives the coordinates of a monitor’s top-left corner in logical pixels.
+Positive X points right and positive Y points down.
+To find each monitor’s logical width and height, divide its mode width and height by its own scale.
+For a 90° or 270° rotation, swap the resulting width and height.
+
+For example, a 3840×2160 monitor at `0x0` with scale 2 has a logical width of 1920, so place a 1080p monitor at `1920x0` to put it immediately to the right.
+If you rotate the 4K monitor by 90°, place the second monitor at `1080x0` instead.
+
+To center one monitor above another, start with the lower monitor at `0x0`.
+A 2560×1440 lower monitor at scale 2 has a logical size of 1280×720.
+Set the upper monitor’s position to `x = (lower_width - upper_width) / 2` and `y = -upper_height`, using logical pixels for every dimension.
+
+| Upper display mode | Scale | Logical size | Position |
+| --- | ---: | --- | --- |
+| 3840×2160 | 1.25 | 3072×1728 | `-896x-1728` |
+| 3840×2160 | 2 | 1920×1080 | `-320x-1080` |
+
+For the first row, configure DP-1 as the lower monitor and DP-2 as the upper monitor.
+
+```lua
+hl.monitor({ output = "DP-1", mode = "2560x1440@60Hz", position = "0x0", scale = 2 })
+hl.monitor({ output = "DP-2", mode = "3840x2160@60Hz", position = "-896x-1728", scale = 1.25 })
+```
+
+```text
+                x = 640 (centerline)
+                |
++---------------:---------------+
+| DP-2          :               |
++--------+------:------+--------+  shared edge at y = 0
+         | DP-1 :      |
+         +------:------+
+```
 
 "Invalid scale" warnings will pop up if your scale does not create valid logical pixels.
 A valid scale must divide your resolution cleanly (without decimals).
