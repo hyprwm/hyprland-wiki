@@ -11,3 +11,22 @@
 .outdated span {
   color: #df1500;
 }
+
+.blur-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.blur-comparison figure,
+.blur-comparison img {
+  margin: 0;
+}
+
+.blur-comparison figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  text-align: center;
+}

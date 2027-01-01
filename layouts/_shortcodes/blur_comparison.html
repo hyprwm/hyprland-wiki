@@ -1,0 +1,14 @@
+{{- $variant := .Get "variant" -}}
+{{- $default := printf "images/blur-variants/%s-default.webp" $variant | relURL -}}
+{{- $tuned := printf "images/blur-variants/%s-tuned.webp" $variant | relURL -}}
+
+<div class="blur-comparison">
+  <figure>
+    <a href="{{ $default }}"><img src="{{ $default }}" alt="{{ $variant }} blur with default settings" width="720" height="500" loading="lazy" /></a>
+    <figcaption>default settings</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ $tuned }}"><img src="{{ $tuned }}" alt="{{ $variant }} blur with tuned settings" width="720" height="500" loading="lazy" /></a>
+    <figcaption>{{ .Get "settings" }}</figcaption>
+  </figure>
+</div>
