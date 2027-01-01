@@ -605,7 +605,7 @@ Category: `render`
 | Name | Description | Type | Default | Limits |
 | --- | --- | --- | --- | --- |
 | async_commit | Send DRM commits asynchronously when possible, reducing hw cursor latency | bool | `false` | |
-| cm_auto_hdr | Auto-switch to HDR in fullscreen when needed. `0` - disabled, `1` - switch to `hdr`, `2` - switch to `hdredid`, `3`/`4` - same as `1`/`2`, but also report HDR as the preferred mode to the app | int | `1` | [0 - 4] |
+| cm_auto_hdr | Auto-switch to HDR in fullscreen when needed. `0` - disabled, `1` - switch to `hdr`, `3` - same as `1`, and also tell apps that HDR is preferred | int | `1` | [0 - 3] |
 | cm_enabled | Whether the color management pipeline should be enabled or not. Requires restart | bool | `true` | |
 | cm_sdr_eotf | Default transfer function for displaying SDR apps that don't specify one. `gamma22` - Gamma 2.2, `srgb` - piecewise sRGB. Options: `"gamma22"`/`"srgb"` | string | `"gamma22"` | |
 | ctm_animation | Whether to enable a fade animation for CTM changes (hyprsunset). 2 means "auto" which disables them on NVIDIA | int | `2` | [0 - 2] |
@@ -617,14 +617,14 @@ Category: `render`
 | keep_unmodified_copy | Keep unmodified SDR frame copy for screensharing. `0` - disabled, `1` - enabled, `2` - auto (enabled in HDR with SDR modifiers). Set to 1 if screenshots are transparent | int | `2` | [0 - 2] |
 | new_render_scheduling | Automatically uses triple buffering when needed, improves FPS on underpowered devices | bool | `false` | |
 | not_shown_fifo_lock | Control fifo locking for not shown surfaces. always - use fifo lock for any surface, ignore_unfocused - ignore render_unfocused windows, never - skip locking invisible surfaces | int | `0` | [0 - 2] |
-| non_shader_cm | Enable CM without shader. `0` - disable, `1` - whenever possible, `2` - DS and passthrough only, `3` - disable and ignore CM issues | int | `3` | [0 - 3] |
+| non_shader_cm | Let the GPU convert colors right before they are sent to the monitor, instead of using shaders. `0` - disabled, and direct scanout is blocked if colors need converting, `1` - whenever possible, `2` - only in direct scanout, `3` - disabled, and direct scanout is allowed even if colors will be wrong | int | `3` | [0 - 3] |
 | non_shader_cm_interop | `0` - external ctm (hyprsunset, etc.) is disabled in fullscreen, `1` - external ctm is enabled in fullscreen, `2` - external ctm is disabled for fullscreen photo/video/game content types | int | `2` | [0 - 2] |
 | send_content_type | Report content type to allow monitor profile autoswitch (may result in a black screen during the switch) | bool | `true` | |
 | use_fp16 | Use FP16 buffers internally. `0` - disabled, `1` - enabled, `2` - enabled in HDR mode | int | `2` | [0 - 2] |
 | use_shader_blur_blend | Use experimental blurred bg blending (glitched on rotated screens). Set to `true` if blur is missing with fp16 or `keep_unmodified_copy` | bool | `false` | |
 | xp_mode | Disables back buffer and bottom layer rendering | bool | `false` | |
 
-`cm_auto_hdr` requires the `--target-colorspace-hint-mode=source` mpv option to work with mpv versions greater than v0.40.0.
+<!-- TODO: ask vax if cm_auto_hdr 3 can become 2 now that hdredid is gone -->
 
 ### Cursor
 
@@ -675,9 +675,8 @@ Category: `quirks`
 | prefer_hdr | Report HDR mode as preferred. `0` - disabled, `1` - always, `2` - gamescope only | int | `0` | [0 - 2] |
 | skip_non_kms_dmabuf_formats | do not report dmabuf formats which cannot be imported into KMS | bool | `false` | |
 
-Some clients expect the monitor to be in HDR mode prior to the client start.
-This breaks auto HDR activation and can cause whitescreen and flickering.
-Use `prefer_hdr` to fix it.
+If auto HDR doesn't work in some apps, see [HDR in games](../monitors/color-management#hdr-in-games).
+`prefer_hdr` is different from the [window rule](../rules/window-rules) with the same name, which only applies in fullscreen.
 
 ### Input Capture
 
