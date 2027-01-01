@@ -18,9 +18,33 @@ Setting `INTEL_GPU_MIN_FREQ_ON_AC` and/or `INTEL_GPU_MIN_FREQ_ON_BAT` in `/etc/t
 
 ## How do I make Hyprland draw as little power as possible on my laptop?
 
-`hl.config({ ["decoration.blur.enabled"] = false })` to disable fancy, but hungry effects.
+Disable the fancy, but hungry effects:
 
-<!-- TODO: well, previous comment is kinda outdated, as we now have shit ton of animations and slurpy juice called wobble -->
+```lua
+hl.config({
+    decoration = {
+        blur = { enabled = false },
+        shadow = { enabled = false },
+        glow = { enabled = false },
+        motion_blur = { enabled = false },
+        wobble = { enabled = false },
+    },
+})
+```
+
+Only blur and shadows are enabled by default.
+
+If you want to keep the blur:
+- Use the default `kawase` [variant](../../core/blur-variants).
+  Variants like `aurora`, `drops` or `heat_shimmer` are animated, set their `speed` to `0` if you want to use them without the animation.
+- Keep `decoration.blur.passes` low, and `decoration.blur.new_optimizations` enabled.
+- Enable `decoration.blur.xray` to reduce the cost of blur on floating windows.
+
+Other things that help:
+- Keep `debug.vfr` enabled (default), so that nothing is rendered when nothing changes on the screen.
+- Set `misc.disable_autoreload` to `true`, and reload the config manually with `hyprctl reload`.
+
+See [Config options](../../core/config-options) for details about all of these.
 
 ## My games work poorly, especially Proton ones
 
