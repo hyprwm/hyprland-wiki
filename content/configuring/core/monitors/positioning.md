@@ -17,16 +17,22 @@ For a 90° or 270° rotation, swap the resulting width and height.
 For example, a 3840×2160 monitor at `0x0` with scale 2 has a logical width of 1920, so place a 1080p monitor at `1920x0` to put it immediately to the right.
 If you rotate the 4K monitor by 90°, place the second monitor at `1080x0` instead.
 
-To center one monitor above another, start with the lower monitor at `0x0`.
-A 2560×1440 lower monitor at scale 2 has a logical size of 1280×720.
-Set the upper monitor’s position to `x = (lower_width - upper_width) / 2` and `y = -upper_height`, using logical pixels for every dimension.
+To center a monitor above another one, put the lower monitor at `0x0` and calculate the position of the upper one from the logical sizes:
+
+- `x = (lower_width - upper_width) / 2` lines up the centers.
+  It is negative when the upper monitor is wider.
+- `y = -upper_height` puts the bottom edge of the upper monitor on the top edge of the lower one.
+
+These are the positions for a 4K monitor above a 2560×1440 monitor with scale 2, which has a logical size of 1280×720:
 
 | Upper display mode | Scale | Logical size | Position |
-| --- | ---: | --- | --- |
+| --- | --- | --- | --- |
 | 3840×2160 | 1.25 | 3072×1728 | `-896x-1728` |
 | 3840×2160 | 2 | 1920×1080 | `-320x-1080` |
 
-For the first row, configure DP-1 as the lower monitor and DP-2 as the upper monitor.
+{{% details title="Example" closed="true" %}}
+
+This is the first row of the table, with DP-1 as the lower monitor and DP-2 as the upper one.
 
 ```lua
 hl.monitor({ output = "DP-1", mode = "2560x1440@60Hz", position = "0x0", scale = 2 })
@@ -42,6 +48,8 @@ hl.monitor({ output = "DP-2", mode = "3840x2160@60Hz", position = "-896x-1728", 
          | DP-1 :      |
          +------:------+
 ```
+
+{{% /details %}}
 
 "Invalid scale" warnings will pop up if your scale does not create valid logical pixels.
 A valid scale must divide your resolution cleanly (without decimals).
