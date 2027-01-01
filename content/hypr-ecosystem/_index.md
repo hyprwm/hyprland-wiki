@@ -1,6 +1,8 @@
 ---
 weight: 50
 title: Hypr Ecosystem
+aliases:
+  - /useful-utilities/hypr-ecosystem/
 ---
 
 This wiki section hosts docs for various hypr\* projects.
