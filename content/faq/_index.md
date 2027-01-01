@@ -3,7 +3,12 @@ weight: 120
 title: FAQ
 ---
 
+## General
+
 ### Symbol lookup errors
+
+> [!WARNING]
+> ***Do not*** symlink different .so versions, this will cause crashes!!!
 
 If you are getting an error like
 
@@ -31,18 +36,49 @@ When building yourself, you need to _build all hypr\* components_, you cannot us
 
 Read about building order [here](../getting-started/installation#manual-build).
 
+If you are using `-git` packages, this is a common occurrence when ABI-breaking updates are done.
+Find all hypr\* packages with `-git` you have installed, remove them
+(possibly remove dependencies of them, too)
+and simply install them again.
+
+If using yay, make sure to `CleanBuild` every package.
+If using paru, manually remove the cache of hypr\* packages in `~/.cache/paru`.
+
+If you are neither using `-git` packages nor building yourself, this is a mistake in your distro's packaging and should be solved there.
+
+### How do I update?
+
+Update Hyprland with your package manager, like any other package.
+
+If you are using an AUR `-git` package, you will need to cleanbuild to update it.
+Paru has been problematic with updating before, use Yay.
+
+If you have built Hyprland from source, open a terminal where you cloned the repo:
+
+```sh
+git pull --recurse-submodules
+make all && sudo make install
+```
+
+Remember to also rebuild the rest of the hypr\* stack if its libraries were updated, see [Symbol lookup errors](#symbol-lookup-errors).
+
+### How heavy is this?
+
+Not that much heavier than Xorg.
+If you want maximum performance, consider turning off the blur and animations.
+
 ### Will rest of the Hypr\* ecosystem switch to Lua from hyprlang?
 
 Hyprland will continue using Lua.
 There are no plans to switch other Hypr\* projects from Hyprlang.
 
-### My apps are pixelated
+## Monitors and display
 
-This just means they are running through Xwayland, which physically cannot scale by fractional amounts.
+### My monitor no worky
 
-To force them to run in native Wayland mode, see [the Master Tutorial](../getting-started/master-tutorial#force-apps-to-use-wayland).
-
-If they can't, see [the Xwayland page](../configuring/extra/xwayland).
+Try changing the mode in your config.
+If your preferred one doesn't work, try a lower one.
+To see the list of reported modes from your monitor, run `hyprctl monitors`.
 
 ### My external monitor is blank / doesn't render / receives no signal (laptop)
 
@@ -68,31 +104,6 @@ Outside those, there are multiple ways to fix this that _might_ work for you:
 
 You might try a USB-C to HDMI adapter though, maybe that could route the external monitor through the iGPU.
 
-### How do I screenshot?
-
-Choose a utility from [Screenshots and recording](../useful-utilities/screenshots-and-recording) and set it up.
-
-### Screenshare / OBS no worky
-
-Check [Screen sharing](../useful-utilities/screen-sharing).
-
-To use OBS, you must also have `qt6-wayland` installed.
-
-### How do I change my wallpaper?
-
-See [Wallpapers](../useful-utilities/wallpapers).
-
-### How heavy is this?
-
-Not that much heavier than Xorg.
-If you want maximum performance, consider turning off the blur and animations.
-
-### My monitor no worky
-
-Try changing the mode in your config.
-If your preferred one doesn't work, try a lower one.
-To see the list of reported modes from your monitor, run `hyprctl monitors`.
-
 ### My monitor has flickering brightness when I turn on VRR
 
 Change the VRR option to `2` (fullscreen), so that it is only used in games.
@@ -103,54 +114,43 @@ will cause rapid changes in brightness.
 If you want VRR always enabled regardless, the flickering can be mitigated or even removed by changing the VRR range in your monitor's EDID.
 More information can be found [on the Arch Wiki](https://wiki.archlinux.org/title/Kernel_mode_setting#Forcing_modes_and_EDID).
 
-### How do I update?
+### How do I move my favorite workspaces to a new monitor when I plug it in?
 
-Open a terminal where you cloned the repo.
+You can listen to the `monitor.added` event and move your workspaces there.
 
-```bash
-git pull
-make all && sudo make install
-```
+### Fullscreen applications/Steam Games open with secondary monitor's resolution
 
-If you are using the AUR (`hyprland-git`) package, you will need to cleanbuild to update the package.
-Paru has been problematic with updating before, use Yay.
+The issue is likely the default monitor for X11 is not your desired primary monitor.
+To fix this, do the following:
 
-### How do I screen lock?
+Add `xrandr --output [MONITOR_ID] --primary` to your autostarts in the config, replacing `[MONITOR_ID]` with your main monitor's ID (e.g., `DP-3`).
+You can find your monitor ID by running `hyprctl monitors`.
 
-Use a Wayland-compatible locking utility using WLR protocols (e.g., `swaylock`).
-Be aware that they will not prevent changing TTYs using `Ctrl-Alt-F1`--`F7`.
+By adding this to your Hyprland config, you will set your main monitor as the default for X11 applications.
 
-### How do I change my mouse cursor?
+## Apps
 
-See [hyprcursor](../hypr-ecosystem/user/hyprcursor).
+### My apps are pixelated
 
-1. Set the GTK cursor using [nwg-look](https://github.com/nwg-piotr/nwg-look).
-1. Add `hyprctl setcursor [THEME] [SIZE]` to your autoexecs in your config and restart Hyprland.
+This just means they are running through Xwayland, which physically cannot scale by fractional amounts.
 
-If using flatpak, run `flatpak override --filesystem=~/.themes:ro --filesystem=~/.icons:ro --user`.
-Put your themes in both `/usr/share/themes` and `~/.themes`, and your icons and cursors in both `/usr/share/icons` and `~/.icons`.
+To force them to run in native Wayland mode, see [the Master Tutorial](../getting-started/master-tutorial#force-apps-to-use-wayland).
 
-For Qt applications, Hyprland exports XCURSOR_SIZE as 24, which is the default.
-You can overwrite this by exporting XCURSOR_SIZE to a different value with `env`.
+If they can't, see [the Xwayland page](../configuring/extra/xwayland).
 
-You can also try running `gsettings set org.gnome.desktop.interface cursor-theme 'theme-name'` or adding it after autoexecs in your config.
+### My apps take a long time to start / can't screenshare
 
-If you do not want to install a GTK settings editor, change the config files according to the [XDG specification](https://wiki.archlinux.org/title/Cursor_themes#Configuration).
-Make sure to also edit `~/.config/gtk-4.0/settings.ini` and `~/.gtkrc-2.0`, if not using a tool like `nwg-look`.
+You most likely have multiple portal implementations, or an implementation is failing to launch.
+See [the XDPH page](../hypr-ecosystem/user/xdg-desktop-portal-hyprland#debugging) for how to debug this.
 
-### GTK Settings no work / whatever
+Hyprland exports the environment variables that portals need to systemd and D-Bus by itself, unless you have set `HYPRLAND_NO_SD_VARS`.
 
-[https://github.com/swaywm/sway/wiki/GTK-3-settings-on-Wayland](https://github.com/swaywm/sway/wiki/GTK-3-settings-on-Wayland)
+If your portals launch before that happens, restart them with the script from [the XDPH page](../hypr-ecosystem/user/xdg-desktop-portal-hyprland#usage).
 
 ### My [program name] is freezing
 
 Make sure you have a notification daemon running, for example `dunst`.
 You can autostart them in your config if the usual D-Bus autostart fails.
-
-### Waybar workspaces no worky???
-
-Waybar has a set of caveats or settings that you need to be aware of.
-See [Status bars](../useful-utilities/status-bars) for solutions.
 
 ### How do I autostart my favorite apps?
 
@@ -168,67 +168,56 @@ hl.on("hyprland.start", function()
 end)
 ```
 
-### How do I move my favorite workspaces to a new monitor when I plug it in?
+### Screenshare / OBS no worky
 
-You can listen to the `monitor.added` event and move your workspaces there.
+Check [Screen sharing](../useful-utilities/screen-sharing).
 
-### My tablet no worky??
+To use OBS, you must also have `qt6-wayland` installed.
 
-Use [Open Tablet Driver](https://github.com/OpenTabletDriver/OpenTabletDriver) to configure your tablet.
-In the future, tablet setup will be supported in the config.
-Until then, OTD is the way to go.
+### How do I screenshot?
 
-### Some of my apps take a really long time to open...?
+Choose a utility from [Screenshots and recording](../useful-utilities/screenshots-and-recording) and set it up.
 
-```lua {filename="~/.config/hypr/hyprland.lua"}
-hl.on("hyprland.start", function()
-  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-end)
-```
+### My screenshot utilities won't work with multiple screens
 
-Make sure that your portals launch _after_ this gets executed.
-For some people, they might launch before that has happened.
+Some programs like Flameshot (currently) have limited Wayland support, consider using one made for Wayland natively.
 
-In such cases, a script like this:
+### Steam's file picker no worky
 
-```bash
-#!/usr/bin/env bash
-sleep 4
-killall -e xdg-desktop-portal-hyprland
-killall xdg-desktop-portal
-/usr/lib/xdg-desktop-portal-hyprland &
-sleep 4
-/usr/lib/xdg-desktop-portal &
-```
+In instances where you have a Steam library on another drive that you have to add, Hyprland's file picker would not normally appear when selecting a directory from Steam.
 
-executed on startup should fix all issues.
-Adjust the sleep durations to taste.
+Steam has its own file picker, however, it's not functional.
+Install `xdg-desktop-portal-gtk` to show the desktop's file picker.
+
+### I can't create Discord binds
+
+You most likely have `ELECTRON_OZONE_PLATFORM_HINT = wayland` in your config.
+
+Try running Discord like `ELECTRON_OZONE_PLATFORM_HINT= discord`.
+
+> [!WARNING]
+> Keep in mind that this will run Discord under Xwayland.
+
+If it works, navigate to the Discord desktop entry (usually located in `/usr/share/applications/`).
+Duplicate it and replace `Exec=/usr/bin/discord` with `Exec=env -u ELECTRON_OZONE_PLATFORM_HINT /usr/bin/discord`.
+You can also give it a new name (e.g., `Name=DiscordX`) to avoid confusion as to which is which.
+
+### Waybar workspaces no worky???
+
+Waybar has a set of caveats or settings that you need to be aware of.
+See [Status bars](../useful-utilities/status-bars) for solutions.
 
 ### How do I export env vars for Hyprland?
 
 The `hl.env()` function is used for this purpose. For example:
 
 ```lua
-hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("GTK_THEME", "Nord")
 ```
 
 See [Environment Variables](../configuring/core/environment-variables) for details.
 
-### How to disable middle-click paste?
-
-Setting `misc.middle_click_paste` to `false` disables the feature altogether,
-with the exception of some browsers (notably Firefox) that have a separate built-in way of emulating the feature.
-This must be disabled within the browser's settings.
-
-### My apps take a long time to start / can't screenshare
-
-See [the XDPH page](../hypr-ecosystem/user/xdg-desktop-portal-hyprland#debugging).
-
-You most likely have multiple portal implementations, or an implementation is failing to launch.
-
-### My screenshot utilities won't work with multiple screens
-
-Some programs like Flameshot (currently) have limited Wayland support, consider using one made for Wayland natively.
+## Input
 
 ### I cannot bind SUPER as my mod key on my laptop
 
@@ -257,61 +246,6 @@ hl.bind("...", hl.dsp.submap("passthru"))
 By pressing the selected combo, you will enter a mode where Hyprland ignores your keybinds and passes them on to the VM.
 Pressing `SUPER + Escape` will leave that mode.
 
-### Steam's file picker no worky
-
-In instances where you have a Steam library on another drive that you have to add, Hyprland's file picker would not normally appear when selecting a directory from Steam.
-
-Steam has its own file picker, however, it's not functional.
-Install `xdg-desktop-portal-gtk` to show the desktop's file picker.
-
-### I get a .so file missing error on launch
-
-If you are using a -git package, this is a common occurrence when ABI-breaking updates are done.
-
-> [!WARNING]
-> ***Do not*** symlink different .so versions, this will cause crashes!!!
-
-Instead, find all hypr\* packages with `-git` you have installed, remove them
-(possibly remove dependencies of them, too)
-and simply install them again.
-
-If using yay, make sure to `CleanBuild` every package.
-If using paru, manually remove the cache of hypr\* packages in `~/.cache/paru`.
-
-If you are not using any -git packages, this is a mistake in your distro's packaging and should be solved there.
-
-### My cursor is a Hyprland icon?
-
-This means you have no hyprcursor theme installed, and Hyprland failed to find an XCursor theme as well.
-Install a cursor theme.
-
-### Smart gaps please?
-
-[Here](../configuring/code-snippets#smart-gaps).
-
-### I can't create Discord binds
-
-You most likely have `ELECTRON_OZONE_PLATFORM_HINT = wayland` in your config.
-
-Try running Discord like `ELECTRON_OZONE_PLATFORM_HINT= discord`.
-
-> [!WARNING]
-> Keep in mind that this will run Discord under Xwayland.
-
-If it works, navigate to the Discord desktop entry (usually located in `/usr/share/applications/`).
-Duplicate it and replace `Exec=/usr/bin/discord` with `Exec=env -u ELECTRON_OZONE_PLATFORM_HINT /usr/bin/discord`.
-You can also give it a new name (e.g., `Name=DiscordX`) to avoid confusion as to which is which.
-
-### Fullscreen applications/Steam Games open with secondary monitor's resolution
-
-The issue is likely the default monitor for X11 is not your desired primary monitor.
-To fix this, do the following:
-
-Add `xrandr --output [MONITOR_ID] --primary` to your autostarts in the config, replacing `[MONITOR_ID]` with your main monitor's ID (e.g., `DP-3`).
-You can find your monitor ID by running `hyprctl monitors`.
-
-By adding this to your Hyprland config, you will set your main monitor as the default for X11 applications.
-
 ### My mouse cursor keeps escaping the game window!
 
 While most games should be able to lock your cursor seamlessly, you can lock the cursor from Hyprland's side instead using the `confine_pointer` window rule.
@@ -321,11 +255,59 @@ To apply this rule to all fullscreen apps with content type 'game', the below ru
 hl.window_rule({ match = { content = "game", fullscreen = true }, confine_pointer = true })
 ```
 
-### Spring `damping`?
+### How to disable middle-click paste?
 
-Yes, it is `damping`. Not `dampening`, `damping`.
+Setting `misc.middle_click_paste` to `false` disables the feature altogether,
+with the exception of some browsers (notably Firefox) that have a separate built-in way of emulating the feature.
+This must be disabled within the browser's settings.
 
-https://en.wikipedia.org/wiki/Damping
+### My tablet no worky??
+
+Hyprland can configure tablets natively, see the [tablet](../configuring/core/config-options#tablet) and [tablet tool](../configuring/core/config-options#tablettool) options.
+These can also be set [per device](../configuring/core/devices).
+
+If your tablet isn't supported by `libinput`, or you need more features, use [Open Tablet Driver](https://github.com/OpenTabletDriver/OpenTabletDriver).
+
+## Look and feel
+
+### How do I change my wallpaper?
+
+See [Wallpapers](../useful-utilities/wallpapers).
+
+### How do I screen lock?
+
+Use [hyprlock](../hypr-ecosystem/user/hyprlock), or any other Wayland-compatible screen locker (e.g., `swaylock`).
+To lock automatically when idle, see [hypridle](../hypr-ecosystem/user/hypridle).
+
+Be aware that they will not prevent changing TTYs using `Ctrl-Alt-F1`--`F7`.
+
+### How do I change my mouse cursor?
+
+See [hyprcursor](../hypr-ecosystem/user/hyprcursor) for setting a theme, including for GTK apps and flatpaks.
+
+To set the theme for apps that only support XCursor:
+
+1. Set the GTK cursor using [nwg-look](https://github.com/nwg-piotr/nwg-look).
+1. Add `hyprctl setcursor [THEME] [SIZE]` to your autostarts in your config and restart Hyprland.
+
+For Qt applications, Hyprland exports `XCURSOR_SIZE` as 24, which is the default.
+You can overwrite this by setting `XCURSOR_SIZE` to a different value with [`hl.env()`](../configuring/core/environment-variables).
+
+If you do not want to install a GTK settings editor, change the config files according to the [XDG specification](https://wiki.archlinux.org/title/Cursor_themes#Configuration).
+Make sure to also edit `~/.config/gtk-4.0/settings.ini` and `~/.gtkrc-2.0`, if not using a tool like `nwg-look`.
+
+### My cursor is a Hyprland icon?
+
+This means you have no hyprcursor theme installed, and Hyprland failed to find an XCursor theme as well.
+Install a cursor theme.
+
+### GTK Settings no work / whatever
+
+[https://github.com/swaywm/sway/wiki/GTK-3-settings-on-Wayland](https://github.com/swaywm/sway/wiki/GTK-3-settings-on-Wayland)
+
+### Smart gaps please?
+
+[Here](../configuring/code-snippets#smart-gaps).
 
 ### Blur
 
@@ -334,3 +316,9 @@ If blur doesn't work in certain applications, they might be using the background
 GTK 4 is known to disable blur in the whole toolkit by default.
 You can disable the protocol in GTK with the environment variable `GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1` or enable blur for specific elements with e.g. `window { backdrop-filter: blur(20px); }` in your gtk.css.
 Refer to the client documentation on what elements to theme.
+
+### Spring `damping`?
+
+Yes, it is `damping`. Not `dampening`, `damping`.
+
+https://en.wikipedia.org/wiki/Damping

@@ -109,7 +109,7 @@ sleep 2
 /usr/lib/xdg-desktop-portal &
 ```
 
-Adjust the paths if they're incorrect.
+Adjust the paths if they're incorrect, and the sleep durations to taste.
 
 ## Share Picker Doesn't Use the System Theme
 
