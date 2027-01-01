@@ -68,6 +68,16 @@ If it cannot capture the screen, make sure your desktop portal setup is working 
 [HyprCapture](https://github.com/gfhdhytghd/HyprCapture) is a Hyprland-oriented screenshot and recording utility.
 It is useful if you want a workflow that is integrated with Hyprland instead of wiring several smaller tools together.
 
+### WaylandShot
+
+[WaylandShot](https://github.com/vanlueckn/WaylandShot) is a GTK4 / libadwaita screenshot, recording and upload tool in the style of ShareX.
+It captures regions, windows and outputs, records videos and GIFs, has an annotation editor, and can upload to many hosts and run after-capture workflows.
+`waylandshot hotkeys --print hyprland-lua` prints ready-made bindings for your config.
+
+```lua
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("waylandshot region"))
+```
+
 ### WeChat screenshot
 
 WeChat has its own screenshot shortcut.
