@@ -70,7 +70,7 @@ When a keysym is used, the order in which keys are pressed matters because keys 
 -- bind `amongus` to left alt
 hl.bind("Alt_L", hl.dsp.exec_cmd("amongus"))
 
--- bind left super with left ctrl to open kitty
+-- bind left super with left alt to open kitty
 hl.bind("Super_L + Alt_L", hl.dsp.exec_cmd("kitty"))
 
 -- bind left ctrl and right ctrl
@@ -108,7 +108,7 @@ Unbind will remove all occurrences of the key that were registered before it.
 {{% details title="Examples" closed="true" %}}
 
 ```lua
-hl.bind("SUPER + TAB", hl.focus.workspace("e+1"))
+hl.bind("SUPER + TAB", hl.dsp.focus({ workspace = "e+1" }))
 hl.unbind("SUPER + Tab") -- this will NOT unbind
 hl.unbind("SUPER + TAB") -- this will unbind
 

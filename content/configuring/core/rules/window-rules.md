@@ -119,9 +119,9 @@ size = "800 600"
 move = { "cursor_x - (window_w * 0.5)", "cursor_y - (window_h * 0.5)" }
 
 -- Align window with the left monitor border and 17 pixels below monitor center
-move = { "window_w * 0.5", "(monitor_h / 2) + 17" }
+move = { 0, "(monitor_h / 2) + 17" }
 
--- Set windiw suze to the half monitor resolution
+-- Set window size to half of the monitor resolution
 size = { "monitor_w * 0.5", "monitor_h * 0.5" }
 
 -- Set max_size as half of the monitor width and height
@@ -219,10 +219,10 @@ For example:
 
 ```lua
 -- Set Firefox's inactive border color to a gradient from magenta to cyan
-hl.window_rule(
+hl.window_rule({
     match = { class = "firefox", focus = false },
-    border_color = { colors = { "rgba(ffff00ee)", "rgba(00ffffee)" }, angle = 33 }
-)
+    border_color = { colors = { "rgba(ff00ffee)", "rgba(00ffffee)" }, angle = 33 }
+})
 ```
 
 > [!TIP]

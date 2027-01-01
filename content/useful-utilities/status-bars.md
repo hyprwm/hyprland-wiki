@@ -183,7 +183,7 @@ and [Python 3](https://www.python.org/).
     (box :space-evenly true
       (label :text "${workspaces}${current_workspace}" :visible false)
       (for workspace in workspaces
-        (eventbox :onclick "hyprctl dispatch workspace ${workspace.id}"
+        (eventbox :onclick "hyprctl dispatch 'hl.dsp.focus({ workspace = ${workspace.id} })'"
           (box :class "workspace-entry ${workspace.windows > 0 ? "occupied" : "empty"}"
             (label :text "${workspace.id}" :class "workspace-entry ${workspace.id == current_workspace ? "current" : ""}" )
             )
@@ -212,12 +212,12 @@ if test "$direction" = "down"
 then
   target=$(clamp 1 10 $(($current+1)))
   echo "jumping to $target"
-  hyprctl dispatch workspace $target
+  hyprctl dispatch "hl.dsp.focus({ workspace = $target })"
 elif test "$direction" = "up"
 then
   target=$(clamp 1 10 $(($current-1)))
   echo "jumping to $target"
-  hyprctl dispatch workspace $target
+  hyprctl dispatch "hl.dsp.focus({ workspace = $target })"
 fi
 ```
 

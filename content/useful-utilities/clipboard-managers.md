@@ -82,7 +82,7 @@ Now you can bind `clipman` like this:
 
 {{< tab name="rofi" >}}
 ```lua
-hl.bind("SUPER + V", hl.dsp.exec_cmd("clipman pick -t rofi))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("clipman pick -t rofi"))
 ```
 {{< /tab >}}
 
