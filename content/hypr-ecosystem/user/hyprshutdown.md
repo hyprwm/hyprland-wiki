@@ -17,6 +17,7 @@ It's the recommended way to exit Hyprland, as otherwise (e.g. `dispatch exit`) a
 | `--top-label`, `-t` | Custom text for the shutdown dialog |
 | `--post-cmd`, `-p` | Command to run after Hyprland exits |
 | `--no-fork` | Run in foreground (don't daemonize) |
+| `--delay`, `-d` | Delay quiting apps (in seconds) |
 | `--verbose` | Enable debug logging |
 | `--help`, `-h` | Show help |
 
