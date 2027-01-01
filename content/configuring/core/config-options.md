@@ -78,7 +78,10 @@ Category: `general`
 | locale | Overrides the system locale, e.g. `"en_US"`, `"es"` | string | [[Empty]] | |
 | modal_parent_blocking | Whether parent windows of modals will be interactive | bool | `true` | |
 | no_focus_fallback | If true, will not fall back to the next available window when moving focus in a direction where no window was found | bool | `false` | |
-| resize_corner | Force floating windows to use a specific corner when being resized (1-4 going clockwise from top left, 0 to disable) | int | `0` | [0 - 4] |
+| resize_corner | Force floating windows to use a specific corner or edge when being resized (0 to disable, 1-4 going clockwise from top left, 5-8 for edges clockwise from top) | int | `0` | [0 - 8] |
+| resize_edge | Enables locking onto one axis for resizing when grabbed from near a window edge | bool | `true` | |
+| resize_edge_depth | How far the single-axis resize grab zone extends inward from the edge | int | `25` | [0 - 50] |
+| resize_edge_width | How much of the edge's length the grab zone for single-axis resize covers, centered at the middle | int | `50` | [0 - 100] |
 | resize_on_border | Enables resizing windows by clicking and dragging on borders and gaps | bool | `false` | |
 
 #### General colors
