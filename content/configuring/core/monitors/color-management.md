@@ -60,7 +60,8 @@ This includes its primaries, which are the exact red, green and blue it can show
 With `edid`, Hyprland uses those to convert colors.
 This is similar to "Auto Color Management (ACM)" in Windows 11, and the "Built-in" color profile in KWin.
 
-To see what your monitor reports, run `edid-decode < /sys/class/drm/card1-DP-1/edid`, with your own card and output in the path.
+To see what your monitor reports, use `edid-decode`, which is part of [v4l-utils](https://git.linuxtv.org/v4l-utils.git/tree/utils/edid-decode).
+Run `edid-decode < /sys/class/drm/card1-DP-1/edid`, with your own card and output in the path.
 
 The downsides of using `edid` are:
 
@@ -104,15 +105,8 @@ hl.monitor({ output = "DP-1", icc = "/path/to/icc.icm" })
 
 For the best results, use a profile measured on your own unit, with the same OSD color profile that you use day to day.
 
-Please note:
-
-- ICC profiles and HDR can't be active together: `icc` overrides `cm`, and turns off auto HDR for that monitor
-- `sdr_eotf` has no effect with an ICC profile, SDR apps follow `render.cm_sdr_eotf` instead
-
-## Gamma curve
-
-Hyprland uses a [gamma](https://en.wikipedia.org/wiki/Gamma_correction) 2.2 curve for SDR by default, which matches most monitors, even in their sRGB mode.
-If shadows look too dark or too bright, and reviews say that your monitor follows the piecewise sRGB curve, set `sdr_eotf` to `srgb` in your monitor config.
+ICC profiles will force your monitor into SDR.
+The `cm` option and HDR will not work while an ICC profile is configured.
 
 ## 10 bit support
 
@@ -211,29 +205,17 @@ hl.window_rule({
 ```
 
 By default, mpv will then use HDR for SDR videos in fullscreen too.
-To keep those in SDR, add this to the top of your `mpv.conf`, before any profiles:
+To keep those in SDR, add this to the top of your mpv config, before any profiles:
 
-```ini
+```ini { filename="~/.config/mpv/mpv.conf" }
 target-colorspace-hint-mode=source
 ```
 
 Then add this profile to the end, so that mpv still tonemaps HDR videos:
 
-```ini
+```ini { filename="~/.config/mpv/mpv.conf" }
 [hdr]
 profile-cond=get("video-params/gamma") == "pq" or get("video-params/gamma") == "hlg"
 profile-restore=copy
 target-colorspace-hint-mode=target
-```
-
-### Disabling auto HDR for an app
-
-Some apps trigger HDR in fullscreen when they shouldn't.
-You can stop this with the `no_auto_hdr` [window rule](../../rules/window-rules):
-
-```lua
-hl.window_rule({
-    match = { class = "foot" },
-    no_auto_hdr = true,
-})
 ```
