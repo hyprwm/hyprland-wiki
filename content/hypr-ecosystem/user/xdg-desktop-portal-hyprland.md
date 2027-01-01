@@ -73,7 +73,7 @@ dev-qt/qtshadertools
 ### Installation
 
 ```sh
-eselect repository enable hyprovelay
+eselect repository enable hyproverlay
 emaint sync -r hyproverlay
 emerge --ask --verbose gui-libs/xdg-desktop-portal-hyprland
 ```

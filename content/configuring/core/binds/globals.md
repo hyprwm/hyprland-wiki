@@ -28,7 +28,7 @@ You may also add shortcuts, where other keys are passed to the window.
 
 ```lua
 -- Send SUPER + F4 to OBS when SUPER + F10 is pressed.
-hl.bind("SUPER + F10", hl.dsp.send_shortcut({ mods = "SUPER", key = "F4", window = "class:(TeamSpeak 3)" }))
+hl.bind("SUPER + F10", hl.dsp.send_shortcut({ mods = "SUPER", key = "F4", window = [[class:com\.obsproject\.Studio]] }))
 ```
 
 > [!WARNING]

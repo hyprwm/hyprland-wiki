@@ -76,7 +76,7 @@ If Hyprland catches the keybind first, WeChat will not receive it unless the key
 Use the `pass` dispatcher to forward `ALT + A` to WeChat:
 
 ```lua
-hl.bind("ALT + A", hl.dsp.pass({ class = "wechat" }))
+hl.bind("ALT + A", hl.dsp.pass({ window = "class:wechat" }))
 ```
 
 ## Recording utilities

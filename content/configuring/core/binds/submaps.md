@@ -70,13 +70,13 @@ hl.define_submap("main", function()
     hl.define_submap("nested_one", function()
 
         hl.bind("SHIFT + Escape", hl.dsp.submap("reset"))
-        hl.bind("Escape", hl.dsp.submap("main_submap"))
+        hl.bind("Escape", hl.dsp.submap("main"))
 
         hl.bind("2", hl.dsp.submap("nested_two"))
         hl.define_submap("nested_two", function()
 
             hl.bind("SHIFT + Escape", hl.dsp.submap("reset"))
-            hl.bind("Escape", hl.dsp.submap("main_submap"))
+            hl.bind("Escape", hl.dsp.submap("main"))
 
         -- End of nested_two submap
         end)
@@ -101,7 +101,7 @@ hl.define_submap("submapA", "submapB", function()
 end)
 
 -- Reset submap to default after pressing a.
-hl.dsp.submap("submapB", "reset", function()
+hl.define_submap("submapB", "reset", function()
     hl.bind("a", hl.dsp.exec_cmd("someOtherCoolThing.sh"))
 end)
 ```

@@ -14,7 +14,7 @@ Hyprland exposes a bunch of Lua utilities for you to script your desktop with cu
 
 hl.bind("SUPER + X", function()
   local w = hl.get_active_window()
-  if w ~= nil and w.title == "htop" do
+  if w ~= nil and w.title == "htop" then
     hl.dispatch(hl.dsp.window.float({ action = "set" }))
   else
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))

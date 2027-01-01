@@ -15,9 +15,9 @@ Here follows an example of how to write your `hyprland.lua` contents directly in
 ```lua {filename="hyprland.nix"}
 {
     hjem.users.youruser.xdg.config.files."hypr/hyprland.lua".text = /* lua */ ''
-      # Your hyprland.lua content goes here.
-      # You can use string interpolation for Nix to evaluate variables at build time.
-      # A snippet of a hyprland.lua config using string interpolation for some variables to be interpreted by Nix:
+      -- Your hyprland.lua content goes here.
+      -- You can use string interpolation for Nix to evaluate variables at build time.
+      -- A snippet of a hyprland.lua config using string interpolation for some variables to be interpreted by Nix:
           local monitor1 = "${config.custom.host.monitors."1"}"
           local monitor2 = "${config.custom.host.monitors."2"}"
           hl.monitor({
