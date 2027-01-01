@@ -17,9 +17,11 @@ Check out the wiki pages for each app, or their GitHub repo.
 ### User Apps and Utilities
 
 - [hyprpaper](./user/hyprpaper) | [GitHub](https://github.com/hyprwm/hyprpaper)
+- [hyprscreenshot](./user/hyprscreenshot) | [GitHub](https://github.com/hyprwm/hyprscreenshot)
 - [hyprpicker](./user/hyprpicker) | [GitHub](https://github.com/hyprwm/hyprpicker)
 - [hyprlauncher](./user/hyprlauncher) | [GitHub](https://github.com/hyprwm/hyprlauncher)
 - [hypridle](./user/hypridle) | [GitHub](https://github.com/hyprwm/hypridle)
+- [hypriv](./user/hypriv) | [GitHub](https://github.com/hyprwm/hypriv)
 - [hyprlock](./user/hyprlock) | [GitHub](https://github.com/hyprwm/hyprlock)
 - [xdg-desktop-portal-hyprland](./user/xdg-desktop-portal-hyprland) | [GitHub](https://github.com/hyprwm/xdg-desktop-portal-hyprland)
 - [hyprsysteminfo](./user/hyprsysteminfo) | [GitHub](https://github.com/hyprwm/hyprsysteminfo)
