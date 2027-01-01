@@ -124,7 +124,7 @@ Alternatively, you can follow the instructions under [Manual build](#manual-buil
 
 {{< tab name="Fedora*" >}}
 
-Use the [lionheartp/Hyprland](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland) Copr repository.
+Use the [lionheartp/Hyprland](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland) or [ashbuk/Hyprland-Fedora](https://copr.fedorainfracloud.org/coprs/ashbuk/Hyprland-Fedora) Copr repository.
 
 You can also compile it yourself by following the instructions [here](https://github.com/hyprwm/Hyprland/discussions/284).
 
