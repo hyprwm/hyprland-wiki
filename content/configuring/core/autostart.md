@@ -15,4 +15,3 @@ end)
 
 In the same vein, you can spawn processes on exit by listening to `hyprland.shutdown`.
 See more about `hl.on` over at [Events](../advanced-configuration/events).
-<!-- and [systemd](../../../Useful-Utilities/Systemd-start#autostart) for autostarting user services. -->
