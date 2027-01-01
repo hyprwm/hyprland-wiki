@@ -17,7 +17,7 @@ Also idk where to place it, so i just slapped it here
 
 PR, code styling and code FAQs are [here](./pr-guidelines).
 
-For issues, please see [the guidelines](https://github.com/hyprwm/Hyprland/blob/main/docs/ISSUE_GUIDELINES.md).
+For issues, please see [the guidelines](./issue-guidelines).
 
 ## Getting Vouched
 
@@ -111,4 +111,4 @@ for live logs.
 
 ### How do I get a coredump?
 
-See [`ISSUE_GUIDELINES.md`](https://github.com/hyprwm/Hyprland/blob/main/docs/ISSUE_GUIDELINES.md).
+See [Obtaining a debug stacktrace](../crashes-and-bugs#obtaining-a-debug-stacktrace).
