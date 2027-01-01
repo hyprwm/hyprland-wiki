@@ -210,12 +210,6 @@ sudo add-apt-repository universe && sudo apt update && sudo apt install hyprland
 sudo add-apt-repository universe && sudo apt update && sudo apt install hyprland
 ```
 
-#### Ubuntu 24.10 (Oracular Oriole) universe repository
-
-```bash
-sudo add-apt-repository universe && sudo apt update && sudo apt install hyprland
-```
-
 {{< /tab >}}
 
 {{< tab name="Alpine*" >}}
@@ -343,27 +337,6 @@ export CC=gcc CXX=g++ LDFLAGS="-static-libstdc++ -static-libgcc"
 
 A build script is available at [gitlab.com/kralos/hyprbuntu](https://gitlab.com/kralos/hyprbuntu).
 
-#### Ubuntu 24.10 (Oracular Oriole)
-
-To install Hyprland from source, you will need the dependencies below:
-
-```bash
-sudo apt install -y meson wget build-essential ninja-build cmake-extras cmake gettext gettext-base fontconfig libfontconfig-dev libffi-dev libxml2-dev libdrm-dev libxkbcommon-x11-dev libxkbregistry-dev libxkbcommon-dev libpixman-1-dev libudev-dev libseat-dev seatd libxcb-dri3-dev libegl-dev libgles2 libegl1-mesa-dev glslang-tools libinput-bin libinput-dev libxcb-composite0-dev libavutil-dev libavcodec-dev libavformat-dev libxcb-ewmh2 libxcb-ewmh-dev libxcb-present-dev libxcb-icccm4-dev libxcb-render-util0-dev libxcb-res0-dev libxcb-xinput-dev libtomlplusplus3 libre2-dev
-```
-
-You will also need to build the latest wayland, wayland-protocols, and libdisplay-info tagged releases from source.
-
-For screen sharing, you can also install `xdg-desktop-portal-wlr` or `xdg-desktop-portal-hyprland`:
-
-```bash
-sudo apt install -y xdg-desktop-portal-wlr
-```
-
-See [the XDPH GitHub repo's readme](https://github.com/hyprwm/xdg-desktop-portal-hyprland).
-Refer to [XDPH](../../hypr-ecosystem/user/xdg-desktop-portal-hyprland) and the
-[Ubuntu Guide For Installing And Building Hyprland Gist](https://gist.github.com/Vertecedoc4545/3b077301299c20c5b9b4db00f4ca6000)
-for more information.
-
 > [!WARNING]
 > Please note that since Ubuntu is generally behind with dependencies, it's not guaranteed that the build process will work at all.
 > Even if it does now, it's likely that it will break at some point in the future.
@@ -373,8 +346,6 @@ for more information.
 >
 > Note: Your mileage may vary, as GDM has some bugs with Hyprland.
 > Check the [Master Tutorial](../master-tutorial) for more info.
->
-> Refer to the gist if anything fails.
 
 {{< /tab >}}
 
@@ -461,57 +432,3 @@ To install, run:
 ```bash
 sudo cmake --install ./build
 ```
-
-## Running in a VM
-
-_YMMV, this is not officially supported._
-
-Read through the [libvirt Arch wiki page](https://wiki.archlinux.org/title/Libvirt) and get `libvirt`, `virsh`, and `virt-viewer` setup and installed.
-
-```bash
-# Install libvirt and qemu things.
-sudo pacman -S libvirt virt-viewer qemu-common
-# Add yourself to the libvirt group.
-sudo usermod -a -G libvirt USER # Replace 'USER' with your username.
-# Enable and start libvirtd.
-systemctl enable --now libvirtd
-```
-
-Go to the [arch-boxes GitLab](https://gitlab.archlinux.org/archlinux/arch-boxes/-/packages) and download the latest Arch QEMU basic image.
-You can also download via any of Arch's mirrors.
-
-```bash
-curl https://geo.mirror.pkgbuild.com/images/latest/Arch-Linux-x86_64-basic.qcow2 \
-  -o ~/Downloads/arch-qemu.qcow2 # Or download wherever you want.
-```
-
-Create the VM with virsh.
-
-```bash
-# Use virt-install (included with libvirt) to install the vm from the image.
-virt-install \
-  --graphics spice,listen=none,gl.enable=yes,rendernode=/dev/dri/renderD128 \
-  --name hypr-vm \
-  --os-variant archlinux \
-  --memory 2048 \
-  --disk ~/Downloads/arch-qemu.qcow2 \
-  --import
-```
-
-Connect with `virt-viewer`, which will open a graphical session on the TTY.
-The default login is `arch` for both the user and its password.
-
-> [!WARNING]
-> Make sure the `--attach` flag is used, enabling virgl makes it so that we had to disable listen.
-> This means that we can't make a direct TCP/UNIX socket connection to the remote display.
-> `--attach` asks libvirt to provide a pre-connected socket to the display.\*
-
-```sh
-virt-viewer --attach hypr-vm
-```
-
-Finally, on the guest, follow the instructions above for either [installing hyprland-git from the aur](#installation) or [building manually](#manual-build).
-
-> [!WARNING]
-> Make sure you install `mesa` as the OpenGL driver.
-> The virgl drivers are included in `mesa`.
