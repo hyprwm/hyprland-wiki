@@ -28,6 +28,7 @@ Category: `master`
 | drop_at_cursor | When enabled, dragging and dropping windows will put them at the cursor position. Otherwise, when dropped at the stack side, they will go to the top/bottom of the stack depending on new_on_top | bool | `true` | |
 | always_keep_position | Whether to keep the master window in its configured position when there are no slave windows | bool | `false` | |
 | focus_master_on_close | When enabled, closing a window focuses the master window | bool | `false` | |
+| center_ignores_reserved | Center the master window on the whole monitor, ignoring reserved areas (e.g. bars) | bool | `false` | |
 
 ## Layout messages
 

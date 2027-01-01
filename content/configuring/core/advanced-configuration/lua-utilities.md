@@ -41,6 +41,7 @@ Hyprland exposes the following convenience functions:
 - `hl.get_monitor_at({ x = int, y = int })`
 - `hl.get_monitor_at_cursor()`
 - `hl.get_cursor_pos()`
+- `hl.get_devices()`
 - `hl.get_last_window()`
 - `hl.get_last_workspace()`
 - `hl.get_layers()`

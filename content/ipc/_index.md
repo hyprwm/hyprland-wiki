@@ -53,6 +53,7 @@ E.g.: `workspace>>2`
 | moveworkspace | emitted when a workspace is moved to a different monitor | `WORKSPACEADDRESS,MONNAME` |
 | moveworkspacev2 | emitted when a workspace is moved to a different monitor | `WORKSPACEADDRESS,WORKSPACENAME,MONNAME` |
 | renameworkspace | emitted when a workspace is renamed | `WORKSPACEADDRESS,NEWNAME` |
+| changeworkspaceid | emitted when the ID of a numbered workspace is changed | `OLDID,NEWID` |
 | activespecial | emitted when the special workspace opened in a monitor changes (closing results in an empty `WORKSPACEADDRESS`) | `WORKSPACEADDRESS,MONNAME` |
 | activespecialv2 | emitted when the special workspace opened in a monitor changes (closing results in empty `WORKSPACEADDRESS` and `WORKSPACENAME` values) | `WORKSPACEADDRESS,WORKSPACENAME,MONNAME` |
 | activelayout | emitted on a layout change of the active keyboard | `KEYBOARDNAME,LAYOUTNAME` |
@@ -73,11 +74,11 @@ E.g.: `workspace>>2`
 | togglegroup | emitted when `togglegroup` command is used. Returns `state,handle` where the `state` is a toggle status and the `handle` is one or more window addresses separated by a comma (e.g., `0,64cea2525760,64cea2522380` where `0` means that a group has been destroyed and the rest informs which windows were part of it) | `0/1,WINDOWADDRESS(ES)` |
 | moveintogroup | emitted when the window is merged into a group. returns the address of a merged window | `WINDOWADDRESS` |
 | moveoutofgroup | emitted when the window is removed from a group. returns the address of a removed window | `WINDOWADDRESS` |
-| ignoregrouplock | emitted when `ignoregrouplock` is toggled. | `0/1` |
 | lockgroups | emitted when `lockgroups` is toggled. | `0/1` |
 | configreloaded | emitted when the config is done reloading | [[Empty]] |
 | pin | emitted when a window is pinned or unpinned | `WINDOWADDRESS,PINSTATE` |
 | minimized | emitted when an external taskbar-like app requests a window to be minimized | `WINDOWADDRESS,0/1` |
+| custom | emitted by the `hl.dsp.event()` [dispatcher](../configuring/core/dispatchers) | `DATA` |
 | bell | emitted when an app requests to ring the system bell via `xdg-system-bell-v1`. Window address parameter may be empty. | `WINDOWADDRESS` |
 
 > [!WARNING]
