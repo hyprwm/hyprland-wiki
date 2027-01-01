@@ -78,7 +78,7 @@ Category: `decoration.blur.fluid_jar`
 
 ### Glass
 
-Used by: `aurora`, `drops`, `heat_shimmer`, `prism`  
+Used by: `aurora`, `drops`, `frost`, `heat_shimmer`, `prism`  
 Category: `decoration.blur.glass`
 
 | Name | Description | Type | Default | Limits |
