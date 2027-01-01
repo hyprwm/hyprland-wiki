@@ -115,7 +115,7 @@ Category: `decoration`
 | dim_around | How much the `dim_around` window rule should dim by | float | `0.4` | [0.0 - 1.0] |
 | dim_inactive | Enables dimming of inactive windows | bool | `false` | |
 | dim_modal | Enables dimming of parents of modal windows | bool | `true` | |
-| dim_special | How much to dim the rest of the screen by when a special workspace is open. [0.0 - 1.0] | float | `0.2 `| |
+| dim_special | How much to dim the rest of the screen by when a special workspace is open | float | `0.2` | [0.0 - 1.0] |
 | dim_strength | How much inactive windows should be dimmed | float | `0.5` |[0.0 - 1.0] |
 | fullscreen_opacity | Opacity of fullscreen windows | float | `1.0` | [0.0 - 1.0] |
 | inactive_opacity | Opacity of inactive windows | float | `1.0` | [0.0 - 1.0] |
@@ -163,7 +163,7 @@ Category: `decoration.blur`
 | popups | Whether to blur popups, e.g. `right-click menus` | bool | `false` | |
 | popups_ignorealpha | Works like ignore_alpha in layer rules. If pixel opacity is below the set value, will not blur | float | `0.2` | [0.0 - 1.0] |
 | proportional | If enabled, blur strength will be proportional to pixel opacity. Requires `render:use_shader_blur_blend` | bool | `false` | |
-| size | Blur size (distance) | int | `8` | |
+| size | Blur size (distance) | int | `8` | [0 - 100] |
 | special | Whether to blur behind the special workspace (note: expensive) | bool | `false` | |
 | variant | Blur pattern variant. May significantly increase GPU and CPU usage | string | `kawase` | [see below](#blur-variants) |
 | vibrancy | Increase saturation of blurred colors | float | `0.1696` | [0.0 - 1.0] |
@@ -238,7 +238,7 @@ Category: `decoration.blur.fluid_jar`
 | --- | --- | --- | --- | --- |
 | color | Fluid color | color | `0xCC3399FF` | |
 | distortion | Fluid refraction distortion multiplier | float | `8.0` | [0.0 - 10.0] |
-| fill_amount | Fill level for of the fluid | float | `0.5` | [0.0 - 1.0] |
+| fill_amount | Fill level of the fluid | float | `0.5` | [0.0 - 1.0] |
 | mass | Fluid's Inertial mass | float | `1.4` | [0.1 - 10.0] |
 | precision | Fluid simulation precision multiplier. 2x is a good compromise. 4x is expensive. 8x is extreme and unnecessary | float | `2.0` | [0.5 - 8.0] |
 | speed | Animation speed | float | `3.7` | [0.0 - 10.0] |
@@ -311,7 +311,7 @@ Category: `decoration.shadow`
 | offset | Shadow's rendering offset | vec2 | `{0, 0}` | |
 | range | Shadow range (size) in pixels | int | `4` | [0 - 100] |
 | render_power | In what power to render the falloff. More power, the faster the falloff | int | `3` | [1 - 4] |
-| scale | Shadow's scale | float | `1.0` | [0.05 - 2.0] |
+| scale | Shadow's scale | float | `1.0` | [0.01 - 2.0] |
 | sharp | If enabled, will make the shadows sharp, akin to an infinite render power | bool | `false` | |
 
 #### Glow
@@ -445,6 +445,7 @@ Category: `input.touchpad`
 | natural_scroll | Inverts scrolling direction. When enabled, scrolling moves content directly, rather than manipulating a scrollbar | bool | `false` | |
 | scroll_factor | Multiplier applied to the amount of scroll movement | float | `1.0` | [0.0 - 100] |
 | tap_and_drag | Sets the tap and drag mode for the touchpad | bool | `true` | |
+| tap_and_drag_max_fingers | The maximum number of fingers in a tap that can start a tap-and-drag | int | `3` | [1 - 3] |
 | tap_button_map | Sets the tap button mapping for touchpad button emulation. When empty, defaults to `"lrm"`. L - Left, M - Middle, R - Right | string | [[Empty]] | "lrm"/"lmr" |
 | tap_to_click | Tapping on the touchpad with 1, 2, or 3 fingers will send LMB, RMB, and MMB respectively | bool | `true` | |
 
@@ -456,7 +457,7 @@ Category: `input.touchdevice`
 | --- | --- | --- | --- | --- |
 | enabled | Whether input is enabled for touch devices | bool | `true` | |
 | output | The monitor to bind touch devices. The default is auto-detection. To stop auto-detection, use an empty string | string | [[Auto]] | |
-| transform | Transform the input from touchdevices. The possible transformations are the same as [those of the monitors](../monitors/positioning#rotation) | int | `0` | [0 - 6] |
+| transform | Transform the input from touchdevices. The possible transformations are the same as [those of the monitors](../monitors/positioning#rotation) | int | `0` | [0 - 7] |
 
 #### Virtualkeyboard
 
@@ -475,7 +476,7 @@ Category: `input.tablet`
 | --- | --- | --- | --- | --- |
 | enabled | Whether input is enabled for tablets | bool | `true` | |
 | output | The monitor to bind tablets. Can be `"current"` or a monitor name. Leave empty to map across all monitors | string | [[Empty]] | |
-| transform | Transform the input from tablets. The possible transformations are the same as [those of the monitors](../monitors/positioning#rotation) | int | `0` | [0 - 6] |
+| transform | Transform the input from tablets. The possible transformations are the same as [those of the monitors](../monitors/positioning#rotation) | int | `0` | [0 - 7] |
 | absolute_region_position | Whether to treat the `region_position` as an absolute position in monitor layout. Only applies when `output` is empty | bool | `false` | |
 | active_area_position | Position of the active area in mm | vec2 | `{0, 0}` | [0 - 5000] |
 | active_area_size | Size of tablet's active area in mm | vec2 | `{0, 0}` | [0 - 5000] |
@@ -494,6 +495,7 @@ Category: `input.tablettool`
 | eraser_button_override | Set a button to be button event when eraser_button_mode is set to `1`. Must be a valid button (e.g., BTN_STYLUS) excluding fake buttons (e.g., BTN_TOOL_\*) and keys (KEY_\*). Check `wev` for the ID. `0` means default | int | 0 | [0 - ...] |
 | pressure_range_min | Set the minimum pressure range for the tool. Negative values mean it will use device defaults. Usually it is `0.0` | float | -1.0 | [-1.0 - 1.0] |
 | pressure_range_max | Set the maximum pressure range for the tool. Negative values mean it will use device defaults. Usually it is `1.0` | float | -1.0 | [-1.0 - 1.0] |
+
 ### Per-device input config
 
 Described [here](../devices).
@@ -569,9 +571,9 @@ Category: `group.groupbar`
 | gaps_out | Gap size between gradients and window | int | `2` | [0 - 20] |
 | gradients | Enables gradients | bool | `false` | |
 | gradient_round_only_edges | Round only the gradient edges of the entire groupbar | bool | `true` | |
-| gradient_rounding | How much to round the gradients | int | `2` | [0 - 100] |
+| gradient_rounding | How much to round the gradients | int | `2` | [0 - 40] |
 | gradient_rounding_power | Adjusts the curve used for rounding gradient corners, larger is smoother, 1.0 is a triangular corner, 2.0 is a circle, 4.0 is a squircle | float | `2.0` | [1.0 - 10.0] |
-| height | Height of the groupbar | int | `14` | [0 - 64] |
+| height | Height of the groupbar | int | `14` | [1 - 64] |
 | indicator_gap | Height of gap between groupbar indicator and title | int | `0` |[0 - 64] |
 | indicator_height | Height of the groupbar indicator | int | `3` | [0 - 64] |
 | keep_upper_gap | Add or remove upper gap | bool | `true` | |
@@ -585,15 +587,16 @@ Category: `group.groupbar`
 | stacked | Render the groupbar as a vertical stack | bool | `false` | |
 | text_color | Color for window titles in the groupbar | color | `0xffffffff` | |
 | text_color_inactive | Color for inactive windows' titles in the groupbar, if unset, defaults to text_color | color | [[Empty]] | |
-| text_color_locked_active | Color for the active window's title in a locked group, if unset, defaults to text_color | color | [[Empty]\ | |
-| text_color_locked_inactive | Color for inactive windows' titles in locked groups, if unset, defaults to text_color_inactive | color | [[Empty]\ | |
+| text_color_locked_active | Color for the active window's title in a locked group, if unset, defaults to text_color | color | [[Empty]] | |
+| text_color_locked_inactive | Color for inactive windows' titles in locked groups, if unset, defaults to text_color_inactive | color | [[Empty]] | |
 | text_offset | Adjust vertical position for titles | int | `0` | [-20 - 20] |
 | text_padding | Set horizontal padding for titles | int | `0` | [0 - 22] |
 
 ##### Groupbar colors
 
 Category: `group.groupbar.col`
-| Name | Description | Type | Default | Limits
+
+| Name | Description | Type | Default | Limits |
 | --- | --- | --- | --- | --- |
 | active | Active group bar background color | gradient | `0x66ffff00` | |
 | inactive | Inactive (out of focus) group bar background color | gradient | `0x66777700` | |
@@ -630,7 +633,7 @@ Category: `misc`
 | font_family | Sets the global default font used to render text | string | `"Sans"` | |
 | force_default_wallpaper | Enforce any of the 3 default wallpapers. 0 - disables the anime background, 1 - disables the anime background, 2 - enables anime background, -1 - random | int | `-1` | [-1 - 2] |
 | initial_workspace_token_timeout | the time in seconds a window has to open on its invoked workspace before the tracking token expires. | int | `10` | [1 - 3600] |
-| initial_workspace_tracking | If enabled, windows will open on the workspace they were invoked on. 0 - disabled, 1 - single-shot, 2 - persistent (all children too) | int | `1` | |
+| initial_workspace_tracking | If enabled, windows will open on the workspace they were invoked on. 0 - disabled, 1 - single-shot, 2 - persistent (all children too) | int | `1` | [0 - 2] |
 | key_press_enables_dpms | If DPMS is set to off, wake up the monitors if a key is pressed | bool | `false` | |
 | lockdead_screen_delay | Delay in ms after which the "lockdead" screen will appear in case a lock screen app fails to cover all the outputs | int | `1000` | [0 - 5000] |
 | middle_click_paste | Whether to enable middle-click-paste (aka primary selection) | bool | `true` | |
@@ -646,6 +649,7 @@ Category: `misc`
 | splash_font_family | Changes the font used to render the splash text, selected from system fonts (requires a monitor reload to take effect) | string | [[Empty]] | |
 | swallow_exception_regex | The _title_ regex to be used for windows that should _not_ be swallowed by the windows specified in swallow_regex, e.g. `wev`. The regex is matched against the parent, e.g. Kitty, window's title on the assumption that it changes to whatever process it's running | string | [[Empty]] | |
 | swallow_regex | The _class_ regex to be used for windows that should be swallowed (usually, a terminal) | string | [[Empty]] | |
+| transaction_timeout | How long to wait, in ms, for clients to resize after a layout update before forcing the new layout. `0` disables transactions | int | `50` | [0 - 250] |
 | vrr | Controls the VRR (Adaptive Sync) of your monitors. 0 - off, 1 - on, 2 - fullscreen only, 3 - fullscreen with `video` or `game` content type | int | `0` | [0 - 3] |
 | workspace_persist_shared | Whether to automatically persist workspaces that are being screenshared. Changes only affect new screenshare sessions, not existing ones | bool | `true` | |
 
@@ -723,7 +727,7 @@ Category: `render`
 | Name | Description | Type | Default | Limits |
 | --- | --- | --- | --- | --- |
 | async_commit | Send DRM commits asynchronously when possible, reducing hw cursor latency | bool | `false` | |
-| cm_auto_hdr | Auto-switch to HDR in fullscreen when needed. `0` - disabled, `1` - switch to `hdr`, `2` - switch to `hdredid` | int | `1` | [0 - 2] |
+| cm_auto_hdr | Auto-switch to HDR in fullscreen when needed. `0` - disabled, `1` - switch to `hdr`, `2` - switch to `hdredid`, `3`/`4` - same as `1`/`2`, but also report HDR as the preferred mode to the app | int | `1` | [0 - 4] |
 | cm_enabled | Whether the color management pipeline should be enabled or not. Requires restart | bool | `true` | |
 | cm_sdr_eotf | Default transfer function for displaying SDR apps that don't specify one. `gamma22` - Gamma 2.2, `srgb` - piecewise sRGB. Options: `"gamma22"`/`"srgb"` | string | `"gamma22"` | |
 | ctm_animation | Whether to enable a fade animation for CTM changes (hyprsunset). 2 means "auto" which disables them on NVIDIA | int | `2` | [0 - 2] |
@@ -735,7 +739,7 @@ Category: `render`
 | keep_unmodified_copy | Keep unmodified SDR frame copy for screensharing. `0` - disabled, `1` - enabled, `2` - auto (enabled in HDR with SDR modifiers). Set to 1 if screenshots are transparent | int | `2` | [0 - 2] |
 | new_render_scheduling | Automatically uses triple buffering when needed, improves FPS on underpowered devices | bool | `false` | |
 | not_shown_fifo_lock | Control fifo locking for not shown surfaces. always - use fifo lock for any surface, ignore_unfocused - ignore render_unfocused windows, never - skip locking invisible surfaces | int | `0` | [0 - 2] |
-| non_shader_cm | Enable CM without shader. `0` - disable, `1` - whenever possible, `2` - DS and passthrough only, `3` - disable and ignore CM issues. Options: [0 - 3] | int | `2` | [0 - 3] |
+| non_shader_cm | Enable CM without shader. `0` - disable, `1` - whenever possible, `2` - DS and passthrough only, `3` - disable and ignore CM issues | int | `3` | [0 - 3] |
 | non_shader_cm_interop | `0` - external ctm (hyprsunset, etc.) is disabled in fullscreen, `1` - external ctm is enabled in fullscreen, `2` - external ctm is disabled for fullscreen photo/video/game content types | int | `2` | [0 - 2] |
 | send_content_type | Report content type to allow monitor profile autoswitch (may result in a black screen during the switch) | bool | `true` | |
 | use_fp16 | Use FP16 buffers internally. `0` - disabled, `1` - enabled, `2` - enabled in HDR mode | int | `2` | [0 - 2] |
@@ -756,7 +760,7 @@ Category: `cursor`
 | hide_on_tablet | Hides the cursor when the last input was a tablet input until a mouse input is done | bool | `false` | |
 | hide_on_touch | Hides the cursor when the last input was a touch input until a mouse input is done | bool | `true` | |
 | hotspot_padding | The padding, in logical px, between screen edges and the cursor | int | `0` | [0 - 20] |
-| inactive_timeout | In seconds, after how many seconds of cursor's inactivity to hide it. Set to `0` for never | float | `0` | [0 - 20] |
+| inactive_timeout | In seconds, after how many seconds of cursor's inactivity to hide it. Set to `0` for never | float | `0` | [0 - 1000] |
 | invisible | Don't render cursors | bool | `false` | |
 | min_refresh_rate | Minimum refresh rate for cursor movement when `no_break_fs_vrr` is active. Set to minimum supported refresh rate or higher | int | `24` | [10 - 500] |
 | no_break_fs_vrr | Disables scheduling new frames on cursor movement for fullscreen apps with VRR enabled to avoid framerate spikes (may require `no_hardware_cursors` set to `1`). `0` - disabled, `1` - enabled, `2` - auto (enabled with content type 'game') | int | `2` | [0 - 2] |
@@ -771,7 +775,7 @@ Category: `cursor`
 | warp_on_toggle_special | Move the cursor to the last focused window when toggling a special workspace. `0` - Disabled, `1` - Enabled, `2` - Force (ignores cursor:no_warps option) | int | `0` | [0 - 2] |
 | zoom_detached_camera | Detach the camera from the mouse when zoomed in, only ever moving the camera to keep the mouse in view when it goes past the screen edges | bool | `true` | |
 | zoom_disable_aa | Disable antialiasing when zooming, which means things will be pixelated instead of blurry | bool | `false` | |
-| zoom_factor | The factor to zoom by around the cursor. Like a magnifying glass. Minimum 1.0 (meaning no zoom) | float | `1.0` | [1 - 10] |
+| zoom_factor | The factor to zoom by around the cursor. Like a magnifying glass. Minimum 1.0 (meaning no zoom) | float | `1.0` | [1 - 50] |
 | zoom_rigid | Whether the zoom should follow the cursor rigidly (cursor is always centered if it can be) or loosely | bool | `false` | |
 
 ### Ecosystem
@@ -790,7 +794,7 @@ Category: `quirks`
 
 | Name | Description | Type | Default | Limits |
 | --- | --- | --- | --- | --- |
-| prefer_hdr | Report HDR mode as preferred. `0` - disabled, `1` - always, `2` - gamescope only | int | `0` | [0 - 1] |
+| prefer_hdr | Report HDR mode as preferred. `0` - disabled, `1` - always, `2` - gamescope only | int | `0` | [0 - 2] |
 | skip_non_kms_dmabuf_formats | do not report dmabuf formats which cannot be imported into KMS | bool | `false` | |
 
 Some clients expect the monitor to be in HDR mode prior to the client start.
@@ -827,7 +831,6 @@ Category: `debug`
 | enable_stdout_logs | Enables logging to stdout | bool | `false` | |
 | error_limit | Limits the number of displayed config file parsing errors | int | `5` | [0 - 20] |
 | error_position | Sets the position of the error bar. `0` - top, `1` bottom | int | `0` | [0 - 1] |
-| fifo_pending_workaround | fifo workaround for empty pending list | bool | `false` | |
 | full_cm_proto | Claims support for all cm proto features (requires restart) | bool | `false` | |
 | gl_debugging | Enables OpenGL debugging with glGetError and EGL_KHR_debug, requires a restart after changing | bool | `false` | |
 | invalidate_buffers | Allow buffer invalidation (invalidation increases performance but produces glitches on some systems). 0 - not allowed, 1 - allowed | int | `1` | [0 - 1] |
