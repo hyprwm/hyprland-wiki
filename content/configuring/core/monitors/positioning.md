@@ -17,7 +17,9 @@ For a 90° or 270° rotation, swap the resulting width and height.
 For example, a 3840×2160 monitor at `0x0` with scale 2 has a logical width of 1920, so place a 1080p monitor at `1920x0` to put it immediately to the right.
 If you rotate the 4K monitor by 90°, place the second monitor at `1080x0` instead.
 
-To center a monitor above another one, put the lower monitor at `0x0` and calculate the position of the upper one from the logical sizes:
+To center a monitor above another one, set its position to `auto-center-up` (see [Positions](#positions)).
+
+To set the coordinates yourself instead, put the lower monitor at `0x0` and calculate the position of the upper one from the logical sizes:
 
 - `x = (lower_width - upper_width) / 2` lines up the centers.
   It is negative when the upper monitor is wider.
